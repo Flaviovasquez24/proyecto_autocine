@@ -1,0 +1,351 @@
+/* ==========================================================
+   Autocine · funciones/mis_entradas.html  (CSS puro)
+   Ubicación: static/css/funciones_css/mis_entradas.css
+   ========================================================== */
+
+.ent-pagina {
+    --ent-tarjeta: #1c1f2a;
+    --ent-borde: rgba(255, 255, 255, 0.1);
+    --ent-texto-suave: #cbd5e1;
+    --ent-texto-tenue: #94a3b8;
+    --ent-naranja-400: #fb923c;
+    --ent-naranja-500: #f97316;
+
+    width: 100%;
+}
+
+.ent-pagina *,
+.ent-pagina *::before,
+.ent-pagina *::after {
+    box-sizing: border-box;
+}
+
+/* El JS abre/cierra el modal con el atributo "hidden" */
+.ent-pagina [hidden] {
+    display: none !important;
+}
+
+/* ---------- Iconos ---------- */
+.ent-icono {
+    width: 0.875rem;
+    height: 0.875rem;
+    flex-shrink: 0;
+}
+
+.ent-icono--xs {
+    width: 0.75rem;
+    height: 0.75rem;
+}
+
+/* ---------- Contenedor ---------- */
+.ent-contenedor {
+    width: 100%;
+    max-width: 48rem;
+    margin: 0 auto;
+    padding: 2.5rem 1rem;
+}
+
+@media (min-width: 640px) {
+    .ent-contenedor {
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+    }
+}
+
+.ent-titulo {
+    margin: 0;
+    font-size: 1.875rem;
+    line-height: 2.25rem;
+    font-weight: 800;
+    color: #fff;
+}
+
+.ent-subtitulo {
+    margin: 0.25rem 0 0;
+    font-size: 0.75rem;
+    color: var(--ent-texto-tenue);
+}
+
+/* ---------- Mensajes ---------- */
+.ent-mensaje {
+    margin-top: 1rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid;
+    border-radius: 0.5rem;
+    font-size: 0.75rem;
+}
+
+.ent-mensaje--exito {
+    border-color: rgba(16, 185, 129, 0.3);
+    background: rgba(16, 185, 129, 0.1);
+    color: #6ee7b7;
+}
+
+.ent-mensaje--error {
+    border-color: rgba(239, 68, 68, 0.3);
+    background: rgba(239, 68, 68, 0.1);
+    color: #fca5a5;
+}
+
+/* ---------- Lista de reservas ---------- */
+.ent-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.ent-reserva {
+    padding: 1.25rem;
+    border: 1px solid var(--ent-borde);
+    border-radius: 0.75rem;
+    background: var(--ent-tarjeta);
+}
+
+.ent-reserva__cabecera {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.ent-reserva__codigo {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: var(--ent-texto-tenue);
+}
+
+.ent-reserva__pelicula {
+    margin: 0.5rem 0 0;
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+/* Insignia de estado (por defecto: otros estados) */
+.ent-estado {
+    padding: 0.125rem 0.625rem;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--ent-texto-tenue);
+    font-size: 0.625rem;
+    font-weight: 600;
+}
+
+.ent-estado--confirmada {
+    border-color: rgba(249, 115, 22, 0.4);
+    background: rgba(249, 115, 22, 0.1);
+    color: var(--ent-naranja-400);
+}
+
+.ent-estado--ingreso {
+    border-color: rgba(16, 185, 129, 0.4);
+    background: rgba(16, 185, 129, 0.1);
+    color: #34d399;
+}
+
+.ent-estado--cancelada {
+    border-color: rgba(239, 68, 68, 0.4);
+    background: rgba(239, 68, 68, 0.1);
+    color: #f87171;
+}
+
+/* ---------- Detalles ---------- */
+.ent-detalles {
+    display: grid;
+    gap: 0.5rem 1.5rem;
+    margin: 0.75rem 0 0;
+    font-size: 0.6875rem;
+    color: var(--ent-texto-tenue);
+}
+
+@media (min-width: 640px) {
+    .ent-detalles {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.ent-detalles__item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.ent-detalles dd {
+    margin: 0;
+}
+
+/* ---------- Acciones ---------- */
+.ent-acciones {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+.ent-acciones form {
+    margin: 0;
+}
+
+.ent-boton-pase {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.375rem 0.75rem;
+    border: 1px solid var(--ent-borde);
+    border-radius: 0.5rem;
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+    font: inherit;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.ent-boton-pase:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.ent-boton-cancelar {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ent-texto-tenue);
+    font: inherit;
+    font-size: 0.6875rem;
+    cursor: pointer;
+    transition: color 0.15s ease;
+}
+
+.ent-boton-cancelar:hover {
+    color: #f87171;
+}
+
+/* ---------- Estado vacío ---------- */
+.ent-vacio {
+    padding: 2.5rem;
+    border: 1px solid var(--ent-borde);
+    border-radius: 0.75rem;
+    background: var(--ent-tarjeta);
+    text-align: center;
+}
+
+.ent-vacio__texto {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--ent-texto-suave);
+}
+
+.ent-vacio__enlace {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.625rem 1.25rem;
+    border-radius: 0.75rem;
+    background: var(--ent-naranja-500);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.15s ease;
+}
+
+.ent-vacio__enlace:hover {
+    background: var(--ent-naranja-400);
+}
+
+/* ---------- Modal del pase ---------- */
+.ent-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: rgba(0, 0, 0, 0.7);
+}
+
+.ent-modal__caja {
+    width: 100%;
+    max-width: 20rem;
+    padding: 1.5rem;
+    border: 1px solid var(--ent-borde);
+    border-radius: 1rem;
+    background: var(--ent-tarjeta);
+    text-align: center;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.ent-modal__etiqueta {
+    margin: 0;
+    font-size: 0.625rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ent-naranja-400);
+}
+
+.ent-modal__titulo {
+    margin: 0.25rem 0 0;
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.ent-qr {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 11rem;
+    height: 11rem;
+    margin: 1rem auto 0;
+    padding: 0.5rem;
+    border-radius: 0.75rem;
+    background: #fff;
+}
+
+.ent-qr svg {
+    width: 100%;
+    height: 100%;
+}
+
+.ent-modal__codigo {
+    margin: 0.75rem 0 0;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: var(--ent-texto-suave);
+}
+
+.ent-modal__detalle {
+    margin: 0.25rem 0 0;
+    font-size: 0.6875rem;
+    color: var(--ent-texto-tenue);
+}
+
+.ent-modal__cerrar {
+    width: 100%;
+    margin-top: 1.25rem;
+    padding: 0.625rem 1rem;
+    border: 0;
+    border-radius: 0.75rem;
+    background: var(--ent-naranja-500);
+    color: #fff;
+    font: inherit;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.ent-modal__cerrar:hover {
+    background: var(--ent-naranja-400);
+}

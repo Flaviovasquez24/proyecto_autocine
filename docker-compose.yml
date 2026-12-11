@@ -1,0 +1,119 @@
+name: autocine
+
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: autocine-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      TZ: America/Lima
+    volumes:
+    - mysql_data:/var/lib/mysql
+    networks:
+    - autocine-net
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  eureka:
+    build: ./eureka_server
+    container_name: autocine-eureka
+    restart: unless-stopped
+    environment:
+      EUREKA_HOSTNAME: eureka
+      EUREKA_SELF_PRESERVATION: "true"
+      EUREKA_EVICTION_INTERVAL_MS: "60000"
+      SPRING_SECURITY_USER_NAME: ${EUREKA_USER}
+      SPRING_SECURITY_USER_PASSWORD: ${EUREKA_PASSWORD}
+    networks:
+    - autocine-net
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:8761/actuator/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 40s
+
+  config-server:
+    build: ./config-server
+    container_name: autocine-config-server
+    restart: unless-stopped
+    depends_on:
+      eureka:
+        condition: service_healthy
+    environment:
+      EUREKA_URL: http://${EUREKA_USER}:${EUREKA_PASSWORD}@eureka:8761/eureka/
+      SPRING_SECURITY_USER_NAME: ${CONFIG_USER}
+      SPRING_SECURITY_USER_PASSWORD: ${CONFIG_PASSWORD}
+    networks:
+    - autocine-net
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsu \"$$SPRING_SECURITY_USER_NAME:$$SPRING_SECURITY_USER_PASSWORD\" http://localhost:8888/actuator/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 40s
+
+  autocine:
+    build: ./autocine
+    container_name: autocine-app
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+      eureka:
+        condition: service_healthy
+      config-server:
+        condition: service_healthy
+    environment:
+      DB_URL: "jdbc:mysql://mysql:3306/${MYSQL_DATABASE}?serverTimezone=America/Lima&allowPublicKeyRetrieval=true&useSSL=false"
+      DB_USER: ${MYSQL_USER}
+      DB_PASSWORD: ${MYSQL_PASSWORD}
+      EUREKA_URL: http://${EUREKA_USER}:${EUREKA_PASSWORD}@eureka:8761/eureka/
+      CONFIG_SERVER_URL: http://${CONFIG_USER}:${CONFIG_PASSWORD}@config-server:8888
+      JPA_DDL_AUTO: update
+      JPA_SHOW_SQL: "false"
+    networks:
+    - autocine-net
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:8080/actuator/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 12
+      start_period: 60s
+
+  gateway:
+    build: ./gateway-service
+    container_name: autocine-gateway
+    restart: unless-stopped
+    depends_on:
+      eureka:
+        condition: service_healthy
+      autocine:
+        condition: service_healthy
+    environment:
+      EUREKA_URL: http://${EUREKA_USER}:${EUREKA_PASSWORD}@eureka:8761/eureka/
+    ports:
+    - "8222:8222"
+    networks:
+    - autocine-net
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:8222/actuator/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 12
+      start_period: 40s
+
+networks:
+  autocine-net:
+    driver: bridge
+
+volumes:
+  mysql_data:

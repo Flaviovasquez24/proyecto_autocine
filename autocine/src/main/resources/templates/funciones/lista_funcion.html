@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/base :: layout('Programación de Funciones', ~{::content})}">
+<head>
+    <title>Programación de Funciones</title>
+</head>
+<body>
+<div th:fragment="content" class="fun-pagina">
+
+    <link rel="stylesheet" th:href="@{/css/funciones_css/lista_funcion.css}"
+          href="../../static/css/funciones_css/lista_funcion.css">
+
+    <!-- Cabecera de la sección -->
+    <div class="fun-cabecera">
+        <div>
+            <h1 class="fun-titulo">Programación de funciones</h1>
+            <p class="fun-subtitulo">Horarios por día y pantalla, según lo registrado en el sistema.</p>
+        </div>
+        <a th:href="@{/funciones/nuevo}" class="fun-boton-nuevo">
+            <svg xmlns="http://www.w3.org/2000/svg" class="fun-icono fun-icono--lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+            Nueva función
+        </a>
+    </div>
+
+    <!-- Mensajes (flash) -->
+    <p th:if="${mensaje}" th:text="${mensaje}" role="status" class="fun-alert fun-alert--ok"></p>
+    <p th:if="${error}" th:text="${error}" role="alert" class="fun-alert fun-alert--error"></p>
+
+    <!-- Filtros de días y pantalla -->
+    <div class="fun-filtros">
+        <!-- Selector de días (los que tienen funciones, desde hoy) -->
+        <div class="fun-dias">
+            <a th:each="d : ${dias}"
+               th:href="${salaId != null} ? @{/funciones(fecha=${d.fecha},salaId=${salaId})} : @{/funciones(fecha=${d.fecha})}"
+               th:classappend="${d.fecha.equals(fechaSeleccionada)} ? 'fun-dia--activo'"
+               class="fun-dia">
+                <span class="fun-dia__etiqueta" th:text="${d.etiqueta}">Hoy</span>
+                <span class="fun-dia__fecha" th:text="${d.texto}">8 Nov</span>
+            </a>
+        </div>
+
+        <!-- Filtro de pantalla (salas de la BD) -->
+        <form th:action="@{/funciones}" method="get" class="fun-filtro-pantalla">
+            <input type="hidden" name="fecha" th:value="${fechaSeleccionada}">
+            <label for="filtro-sala" class="fun-filtro-pantalla__etiqueta">Pantalla</label>
+            <div class="fun-select-caja">
+                <select id="filtro-sala" name="salaId" class="fun-select" onchange="this.form.submit()">
+                    <option value="">Todas</option>
+                    <option th:each="s : ${salas}"
+                            th:value="${s.id}"
+                            th:selected="${s.id.equals(salaId)}"
+                            th:text="${s.nombre + ' · ' + s.sedeNombre}">Pantalla 1</option>
+                </select>
+                <div class="fun-select-caja__flecha">
+                    <svg class="fun-icono" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- Pantallas (salas) y sus funciones del día -->
+    <div class="fun-bloques">
+
+        <div th:each="b : ${bloques}" class="fun-bloque fun-bloque--separado">
+            <div class="fun-bloque__cabecera">
+                <div class="fun-bloque__nombre">
+                    <h2 class="fun-bloque__titulo" th:text="${b.key.nombre}">Pantalla 1</h2>
+                    <span class="fun-bloque__detalle"
+                          th:text="${'- ' + b.key.sedeNombre + ' · ' + b.key.tipo.etiqueta}">- Sede · 2D</span>
+                </div>
+                <span th:if="${b.key.frecuenciaFm != null}" class="fun-fm"
+                      th:text="${'FM ' + #numbers.formatDecimal(b.key.frecuenciaFm, 1, 1, 'POINT')}">FM 98.5</span>
+            </div>
+
+            <div class="fun-lista">
+                <div th:each="f : ${b.value}" class="fun-item">
+                    <div class="fun-item__izq">
+                        <span class="fun-item__hora" th:text="${#temporals.format(f.fechaHora, 'HH:mm')}">20:30</span>
+                        <div>
+                            <div class="fun-item__titulo">
+                                <span class="fun-item__pelicula" th:text="${f.peliculaTitulo}">Película</span>
+                                <span th:if="${!f.estado}" class="fun-badge fun-badge--bloqueada">Bloqueada</span>
+                                <span th:if="${f.estado and f.fechaHora.isBefore(ahora)}" class="fun-badge fun-badge--finalizada">Finalizada</span>
+                                <span th:if="${f.estado and !f.fechaHora.isBefore(ahora)}" class="fun-badge fun-badge--programada">Programada</span>
+                            </div>
+                            <span class="fun-item__precio"
+                                  th:text="${'S/ ' + #numbers.formatDecimal(f.precio, 1, 2, 'POINT') + ' por auto'}">S/ 55.00 por auto</span>
+                        </div>
+                    </div>
+
+                    <div class="fun-item__der">
+                        <!-- Capacidad de la sala (el aforo ocupado requiere el módulo de reservas) -->
+                        <div class="fun-aforo">
+                            <span class="fun-aforo__etiqueta">Capacidad</span>
+                            <span class="fun-aforo__cifra" th:text="${b.key.capacidad}">60</span>
+                        </div>
+
+                        <!-- Acciones -->
+                        <div class="fun-acciones">
+                            <form th:action="@{/funciones/{id}/estado(id=${f.id})}" method="post">
+                                <input type="hidden" name="fecha" th:value="${fechaSeleccionada}">
+                                <input type="hidden" name="salaId" th:if="${salaId != null}" th:value="${salaId}">
+                                <button type="submit" class="fun-accion"
+                                        th:title="${f.estado} ? 'Bloquear' : 'Desbloquear'"
+                                        th:attr="aria-label=${f.estado ? 'Bloquear función' : 'Desbloquear función'}">
+                                    <svg class="fun-icono" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                                </button>
+                            </form>
+
+                            <a th:href="@{/funciones/{id}/editar(id=${f.id})}" class="fun-accion" title="Editar" aria-label="Editar función">
+                                <svg class="fun-icono" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+                            </a>
+
+                            <form th:action="@{/funciones/{id}/eliminar(id=${f.id})}" method="post"
+                                  onsubmit="return confirm('¿Eliminar esta función?');">
+                                <input type="hidden" name="fecha" th:value="${fechaSeleccionada}">
+                                <input type="hidden" name="salaId" th:if="${salaId != null}" th:value="${salaId}">
+                                <button type="submit" class="fun-accion fun-accion--eliminar" title="Eliminar" aria-label="Eliminar función">
+                                    <svg class="fun-icono" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Vacío -->
+        <p th:if="${#maps.isEmpty(bloques)}" class="fun-vacio">
+            No hay funciones programadas para este día<span th:if="${salaId != null}"> en la pantalla seleccionada</span>.
+        </p>
+
+    </div>
+
+    <!-- ========== MODAL: crear / editar (solo se dibuja cuando abrirModal = true) ========== -->
+    <div th:if="${abrirModal}" class="fm-modal"
+         role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+
+        <!-- Clic fuera = cerrar -->
+        <a th:href="@{/funciones}" class="fm-modal-overlay" aria-label="Cerrar"></a>
+
+        <div class="fm-modal-box">
+
+            <!-- Cabecera -->
+            <div class="fm-modal-head">
+                <h2 id="modal-titulo" class="fm-modal-title"
+                    th:text="${modo == 'editar'} ? 'Editar función' : 'Nueva función'">Nueva función</h2>
+                <a th:href="@{/funciones}" aria-label="Cerrar" class="fm-modal-close">
+                    <svg class="fun-icono fun-icono--lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                </a>
+            </div>
+
+            <form th:action="@{${accion}}" th:object="${form}" method="post" class="fm-form">
+
+                <p th:if="${errorModal}" th:text="${errorModal}" class="fun-alert fun-alert--error fun-alert--modal"></p>
+
+                <!-- Película -->
+                <div class="fm-row">
+                    <label for="peliculaId" class="fm-label">
+                        Película <span class="fm-req">*</span>
+                    </label>
+                    <div class="fm-select-wrap">
+                        <select id="peliculaId" th:field="*{peliculaId}" class="fm-input fm-select">
+                            <option value="">Selecciona…</option>
+                            <option th:each="p : ${peliculas}" th:value="${p.id}" th:text="${p.titulo}">Película</option>
+                        </select>
+                        <svg class="fm-select-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+                    </div>
+                    <p th:if="${#fields.hasErrors('peliculaId')}" th:errors="*{peliculaId}" class="fm-error"></p>
+                </div>
+
+                <!-- Sala / pantalla -->
+                <div class="fm-row">
+                    <label for="salaId" class="fm-label">
+                        Pantalla (sala) <span class="fm-req">*</span>
+                    </label>
+                    <div class="fm-select-wrap">
+                        <select id="salaId" th:field="*{salaId}" class="fm-input fm-select">
+                            <option value="">Selecciona…</option>
+                            <option th:each="s : ${salas}" th:value="${s.id}"
+                                    th:text="${s.nombre + ' · ' + s.sedeNombre + ' (' + s.tipo.etiqueta + ')'}">Pantalla 1</option>
+                        </select>
+                        <svg class="fm-select-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+                    </div>
+                    <p th:if="${#fields.hasErrors('salaId')}" th:errors="*{salaId}" class="fm-error"></p>
+                </div>
+
+                <!-- Fecha y hora + Precio -->
+                <div class="fm-row-2">
+                    <div>
+                        <label for="fechaHora" class="fm-label">
+                            Fecha y hora <span class="fm-req">*</span>
+                        </label>
+                        <input id="fechaHora" type="datetime-local" th:field="*{fechaHora}" class="fm-input">
+                        <p th:if="${#fields.hasErrors('fechaHora')}" th:errors="*{fechaHora}" class="fm-error"></p>
+                    </div>
+
+                    <div>
+                        <label for="precio" class="fm-label">
+                            Precio por auto (S/) <span class="fm-req">*</span>
+                        </label>
+                        <input id="precio" type="number" min="0.01" step="0.01" th:field="*{precio}" class="fm-input">
+                        <p th:if="${#fields.hasErrors('precio')}" th:errors="*{precio}" class="fm-error"></p>
+                    </div>
+                </div>
+
+                <!-- Activa -->
+                <label class="fm-check">
+                    <input type="checkbox" th:field="*{estado}">
+                    Activa (disponible para reservar)
+                </label>
+
+                <!-- Acciones -->
+                <div class="fm-form-actions">
+                    <a th:href="@{/funciones}" class="fm-link-back">Volver</a>
+                    <button type="submit" class="fm-btn-save">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

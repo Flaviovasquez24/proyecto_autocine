@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{layout/base :: layout('Inicio', ~{::section})}">
+<body>
+<section>
+
+    <div class="mb-8">
+        <h1 class="text-xl font-semibold text-white">Bienvenido a Autocine</h1>
+        <p class="mt-1 max-w-xl text-sm text-slate-400">
+            <th:block sec:authorize="hasRole('ADMIN')">
+                Desde aquí administras la cartelera, las funciones, las sedes, las salas y la confitería.
+            </th:block>
+            <th:block sec:authorize="hasRole('USER')">
+                Consulta la cartelera, reserva tus funciones y revisa tus entradas y los productos de la confitería.
+            </th:block>
+        </p>
+    </div>
+
+    <h2 class="mb-3 text-sm font-medium text-slate-300">Accesos rápidos</h2>
+
+    <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+
+        <!-- ===== Común (ADMIN y USER) ===== -->
+        <a th:href="@{/peliculas}"
+           class="rounded-xl border border-white/5 bg-[#1d1e24] p-5 transition hover:border-orange-500/50
+                  focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500">
+            <p class="font-semibold text-white">Películas</p>
+            <p class="mt-1 text-sm text-slate-400">Cartelera y ficha de cada película.</p>
+        </a>
+
+        <a th:href="@{/confiteria}"
+           class="rounded-xl border border-white/5 bg-[#1d1e24] p-5 transition hover:border-orange-500/50
+                  focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500">
+            <p class="font-semibold text-white">Confitería</p>
+            <p class="mt-1 text-sm text-slate-400">Combos, bebidas y snacks con su precio.</p>
+        </a>
+
+        <!-- ===== Solo CLIENTE ===== -->
+        <a sec:authorize="hasRole('USER')" th:href="@{/mis-entradas}"
+           class="rounded-xl border border-white/5 bg-[#1d1e24] p-5 transition hover:border-orange-500/50
+                  focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500">
+            <p class="font-semibold text-white">Mis entradas</p>
+            <p class="mt-1 text-sm text-slate-400">Tus reservas y entradas compradas.</p>
+        </a>
+
+        <!-- ===== Solo ADMINISTRADOR ===== -->
+        <a sec:authorize="hasRole('ADMIN')" th:href="@{/funciones}"
+           class="rounded-xl border border-white/5 bg-[#1d1e24] p-5 transition hover:border-orange-500/50
+                  focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500">
+            <p class="font-semibold text-white">Funciones</p>
+            <p class="mt-1 text-sm text-slate-400">Horarios, salas y precios.</p>
+        </a>
+
+        <a sec:authorize="hasRole('ADMIN')" th:href="@{/sedes}"
+           class="rounded-xl border border-white/5 bg-[#1d1e24] p-5 transition hover:border-orange-500/50
+                  focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500">
+            <p class="font-semibold text-white">Sedes</p>
+            <p class="mt-1 text-sm text-slate-400">Dirección y teléfono de cada sede.</p>
+        </a>
+
+        <a sec:authorize="hasRole('ADMIN')" th:href="@{/salas}"
+           class="rounded-xl border border-white/5 bg-[#1d1e24] p-5 transition hover:border-orange-500/50
+                  focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500">
+            <p class="font-semibold text-white">Salas</p>
+            <p class="mt-1 text-sm text-slate-400">Capacidad y tipo de cada sala.</p>
+        </a>
+
+        <a sec:authorize="hasRole('ADMIN')" th:href="@{/categorias}"
+           class="rounded-xl border border-white/5 bg-[#1d1e24] p-5 transition hover:border-orange-500/50
+                  focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500">
+            <p class="font-semibold text-white">Categorías</p>
+            <p class="mt-1 text-sm text-slate-400">Géneros para clasificar las películas.</p>
+        </a>
+
+        <!-- ===== Cuenta (ambos) ===== -->
+        <a th:href="@{/perfil}"
+           class="rounded-xl border border-white/5 bg-[#1d1e24] p-5 transition hover:border-orange-500/50
+                  focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500">
+            <p class="font-semibold text-white">Mi perfil</p>
+            <p class="mt-1 text-sm text-slate-400">Tus datos y cambio de contraseña.</p>
+        </a>
+
+    </div>
+
+</section>
+</body>
+</html>

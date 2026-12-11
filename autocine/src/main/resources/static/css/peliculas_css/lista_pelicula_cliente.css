@@ -1,0 +1,231 @@
+/* =========================================================
+   lista_pelicula_cliente.css — /peliculas (vista cliente)
+   Plantilla: templates/peliculas/lista_pelicula_cliente.html
+   ========================================================= */
+
+[hidden] {
+    display: none !important;
+}
+
+/* ---------- Filtros ---------- */
+.pc-filtros {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.pc-filtros-left {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.pc-campo {
+    position: relative;
+}
+
+/* Iconos dentro de los campos */
+.pc-ico {
+    position: absolute;
+    top: 50%;
+    width: 0.875rem;
+    height: 0.875rem;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.pc-ico--left   { left: 0.75rem; }
+.pc-ico--right  { right: 0.625rem; }
+.pc-ico--muted  { color: #94a3b8; }
+.pc-ico--accent { color: #f97316; }
+
+/* Buscador y selector de sede */
+.pc-input,
+.pc-select {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0.5rem;
+    background-color: #13151c;
+    font-family: inherit;
+    font-size: 0.75rem;
+}
+
+.pc-input {
+    width: 14rem;
+    padding: 0.5rem 0.75rem 0.5rem 2.25rem;
+    color: #ffffff;
+}
+
+.pc-input::placeholder {
+    color: #64748b;
+}
+
+.pc-select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding: 0.5rem 2rem 0.5rem 2.25rem;
+    color: #cbd5e1;
+    cursor: pointer;
+}
+
+.pc-input:focus,
+.pc-select:focus {
+    outline: none;
+    border-color: #f97316;
+    box-shadow: 0 0 0 1px #f97316;
+}
+
+/* Chips de categoría */
+.pc-chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.chip {
+    padding: 0.25rem 0.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 9999px;
+    background-color: #13151c;
+    font-family: inherit;
+    font-size: 11px;
+    color: #cbd5e1;
+    cursor: pointer;
+    transition: border-color 0.15s ease;
+}
+
+.chip:hover {
+    border-color: rgba(249, 115, 22, 0.5);
+}
+
+.chip.chip--active {
+    border-color: #f97316;
+    background-color: #f97316;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+/* ---------- Cartelera ---------- */
+.pc-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+@media (min-width: 640px) {
+    .pc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1024px) {
+    .pc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1280px) {
+    .pc-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+.pc-card {
+    padding: 0.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 0.75rem;
+    background-color: #141720;
+}
+
+/* Póster */
+.pc-poster {
+    position: relative;
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+    border-radius: 0.5rem;
+    background: linear-gradient(to bottom, #312e81, #334155, #fdba74);
+}
+
+.pc-poster img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.pc-badge {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    padding: 0.125rem 0.375rem;
+    border-radius: 0.25rem;
+    background-color: rgba(0, 0, 0, 0.7);
+    font-size: 10px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+/* Datos */
+.pc-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 0.75rem;
+    font-size: 11px;
+    color: #94a3b8;
+}
+
+.pc-duracion {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.pc-icon-xs {
+    width: 0.75rem;
+    height: 0.75rem;
+}
+
+.pc-title {
+    margin-top: 0.25rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.pc-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    margin-top: 0.75rem;
+    padding: 0.5rem 0;
+    border-radius: 0.5rem;
+    background-color: #232736;
+    font-size: 11px;
+    font-weight: 500;
+    color: #e2e8f0;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.pc-btn:hover {
+    background-color: #f97316;
+    color: #ffffff;
+}
+
+.pc-btn:focus {
+    outline: none;
+}
+
+.pc-btn:focus-visible {
+    outline: 2px solid #f97316;
+}
+
+/* ---------- Mensajes vacíos ---------- */
+.pc-empty {
+    margin-top: 2.5rem;
+    text-align: center;
+    font-size: 0.875rem;
+    color: #94a3b8;
+}

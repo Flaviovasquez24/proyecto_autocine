@@ -1,0 +1,526 @@
+/* =========================================================
+   lista_pelicula_admin.css — /peliculas (vista administrador)
+   Plantilla: templates/peliculas/lista_pelicula_admin.html
+   ========================================================= */
+
+[hidden] {
+    display: none !important;
+}
+
+/* ---------- Iconos ---------- */
+.pa-icon    { width: 1rem;     height: 1rem; }
+.pa-icon-sm { width: 0.875rem; height: 0.875rem; }
+.pa-icon-lg { width: 1.25rem;  height: 1.25rem; }
+
+/* ---------- Encabezado ---------- */
+.pa-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.pa-title {
+    font-size: 1.875rem;
+    line-height: 2.25rem;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+.pa-subtitle {
+    margin-top: 0.25rem;
+    font-size: 0.75rem;
+    color: #94a3b8;
+}
+
+.pa-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.25rem;
+    border-radius: 0.75rem;
+    background-color: #f97316;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #ffffff;
+    box-shadow: 0 6px 24px rgba(249, 115, 22, 0.35);
+    transition: background-color 0.15s ease;
+}
+
+.pa-btn-primary:hover {
+    background-color: #fb923c;
+}
+
+.pa-btn-primary:focus {
+    outline: none;
+}
+
+.pa-btn-primary:focus-visible {
+    outline: 2px solid #fdba74;
+}
+
+/* ---------- Avisos ---------- */
+.pa-alert {
+    margin-top: 1.25rem;
+    padding: 0.625rem 1rem;
+    border: 1px solid;
+    border-radius: 0.5rem;
+    font-size: 0.75rem;
+}
+
+.pa-alert--ok {
+    border-color: rgba(16, 185, 129, 0.3);
+    background-color: rgba(16, 185, 129, 0.1);
+    color: #6ee7b7;
+}
+
+.pa-alert--error {
+    border-color: rgba(239, 68, 68, 0.3);
+    background-color: rgba(239, 68, 68, 0.1);
+    color: #fca5a5;
+}
+
+.pa-alert--modal {
+    margin: 0 0 1rem;
+    padding: 0.5rem 0.75rem;
+}
+
+/* ---------- Filtros ---------- */
+.pa-filtros {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+}
+
+.pa-chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.pa-chip {
+    padding: 0.375rem 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 9999px;
+    background-color: #14171f;
+    font-size: 11px;
+    color: #cbd5e1;
+    transition: border-color 0.15s ease;
+}
+
+.pa-chip:hover {
+    border-color: rgba(249, 115, 22, 0.5);
+}
+
+.pa-chip.pa-chip--active {
+    border-color: #f97316;
+    background-color: #f97316;
+    font-weight: 600;
+    color: #ffffff;
+    box-shadow: 0 0 18px rgba(249, 115, 22, 0.45);
+}
+
+/* Buscador */
+.pa-search {
+    position: relative;
+    width: 100%;
+    max-width: 300px;
+}
+
+.pa-search-icon {
+    position: absolute;
+    top: 50%;
+    left: 0.875rem;
+    width: 1rem;
+    height: 1rem;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    pointer-events: none;
+}
+
+.pa-search-input {
+    width: 100%;
+    padding: 0.625rem 1rem 0.625rem 2.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 9999px;
+    background-color: #14171f;
+    font-family: inherit;
+    font-size: 0.75rem;
+    color: #e2e8f0;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pa-search-input::placeholder {
+    color: #64748b;
+}
+
+.pa-search-input:focus {
+    border-color: rgba(249, 115, 22, 0.6);
+    box-shadow: 0 0 0 1px rgba(249, 115, 22, 0.4);
+}
+
+/* ---------- Grilla de películas ---------- */
+.pa-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+@media (min-width: 768px) {
+    .pa-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1280px) {
+    .pa-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.pa-card {
+    display: flex;
+    gap: 1rem;
+    padding: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 1rem;
+    background-color: #14171f;
+}
+
+.pa-card-poster {
+    flex-shrink: 0;
+    width: 105px;
+    height: 136px;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    background: linear-gradient(to bottom,
+                rgba(49, 46, 129, 0.7),
+                rgba(253, 164, 175, 0.5),
+                rgba(254, 215, 170, 0.7));
+}
+
+.pa-card-poster img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.pa-card-body {
+    display: flex;
+    flex: 1 1 0%;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.pa-card-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 15px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.pa-card-meta {
+    margin-top: 0.25rem;
+    font-size: 11px;
+    color: #94a3b8;
+}
+
+/* Estado de la película */
+.pa-status {
+    display: inline-flex;
+    width: fit-content;
+    margin-top: 0.625rem;
+    padding: 0.125rem 0.625rem;
+    border: 1px solid;
+    border-radius: 9999px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.pa-status--cartelera {
+    border-color: rgba(16, 185, 129, 0.3);
+    background-color: rgba(16, 185, 129, 0.1);
+    color: #34d399;
+}
+
+.pa-status--proximamente {
+    border-color: rgba(245, 158, 11, 0.4);
+    background-color: rgba(245, 158, 11, 0.1);
+    color: #fbbf24;
+}
+
+.pa-status--archivada {
+    border-color: rgba(71, 85, 105, 0.4);
+    background-color: rgba(100, 116, 139, 0.1);
+    color: #94a3b8;
+}
+
+/* Acciones de la tarjeta */
+.pa-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: auto;
+}
+
+.pa-btn-edit {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0.5rem;
+    background-color: #1e222c;
+    font-size: 11px;
+    font-weight: 500;
+    color: #e2e8f0;
+    transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.pa-btn-edit:hover {
+    border-color: rgba(249, 115, 22, 0.5);
+    color: #ffffff;
+}
+
+.pa-btn-delete {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #94a3b8;
+    transition: color 0.15s ease;
+}
+
+.pa-btn-delete:hover {
+    color: #f87171;
+}
+
+.pa-empty {
+    margin-top: 2.5rem;
+    text-align: center;
+    font-size: 0.875rem;
+    color: #94a3b8;
+}
+
+/* =========================================================
+   MODAL crear / editar
+   ========================================================= */
+.pa-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background-color: rgba(0, 0, 0, 0.7);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+}
+
+/* Clic fuera = cerrar */
+.pa-modal-overlay {
+    position: absolute;
+    inset: 0;
+}
+
+.pa-modal-box {
+    position: relative;
+    width: 100%;
+    max-width: 32rem;
+    max-height: 92vh;
+    overflow-y: auto;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 1rem;
+    background-color: #1c1f29;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.pa-modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.pa-modal-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.pa-modal-close {
+    display: flex;
+    padding: 0.25rem;
+    border-radius: 0.25rem;
+    color: #94a3b8;
+    transition: color 0.15s ease;
+}
+
+.pa-modal-close:hover {
+    color: #ffffff;
+}
+
+/* ---------- Formulario ---------- */
+.pa-form {
+    padding: 1.25rem 1.5rem 1.5rem;
+}
+
+.pa-row {
+    margin-top: 1.25rem;
+}
+
+.pa-row-2 {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    margin-top: 1.25rem;
+}
+
+@media (min-width: 640px) {
+    .pa-row-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.pa-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #cbd5e1;
+}
+
+.pa-req {
+    color: #f97316;
+}
+
+.pa-input {
+    display: block;
+    width: 100%;
+    margin-top: 0.5rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0.75rem;
+    background-color: #14171f;
+    font-family: inherit;
+    font-size: 0.875rem;
+    color: #ffffff;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pa-input::placeholder {
+    color: #64748b;
+}
+
+.pa-input:focus {
+    border-color: rgba(249, 115, 22, 0.6);
+    box-shadow: 0 0 0 1px rgba(249, 115, 22, 0.4);
+}
+
+.pa-input[type="date"] {
+    color-scheme: dark;
+}
+
+.pa-textarea {
+    resize: none;
+}
+
+/* Select con flecha propia */
+.pa-select-wrap {
+    position: relative;
+    margin-top: 0.5rem;
+}
+
+.pa-select-wrap .pa-input {
+    margin-top: 0;
+}
+
+.pa-select {
+    padding-right: 2.5rem;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.pa-select-arrow {
+    position: absolute;
+    top: 50%;
+    right: 0.75rem;
+    width: 1rem;
+    height: 1rem;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    pointer-events: none;
+}
+
+.pa-error {
+    margin-top: 0.25rem;
+    font-size: 11px;
+    color: #f87171;
+}
+
+/* Checkbox "Activa" */
+.pa-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    margin-top: 1.25rem;
+    font-size: 0.875rem;
+    color: #e2e8f0;
+    cursor: pointer;
+}
+
+.pa-check input {
+    width: 1rem;
+    height: 1rem;
+    accent-color: #f97316;
+    cursor: pointer;
+}
+
+/* Botones del formulario */
+.pa-form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 1.25rem;
+    margin-top: 1.75rem;
+}
+
+.pa-link-back {
+    font-size: 0.875rem;
+    color: #cbd5e1;
+    transition: color 0.15s ease;
+}
+
+.pa-link-back:hover {
+    color: #ffffff;
+}
+
+.pa-btn-save {
+    padding: 0.625rem 1.5rem;
+    border: 0;
+    border-radius: 0.75rem;
+    background-image: linear-gradient(to right, #f97316, #ea580c);
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #ffffff;
+    transition: filter 0.15s ease;
+}
+
+.pa-btn-save:hover {
+    background-image: linear-gradient(to right, #fb923c, #f97316);
+}
+
+.pa-btn-save:focus {
+    outline: none;
+}
+
+.pa-btn-save:focus-visible {
+    outline: 2px solid #fdba74;
+}

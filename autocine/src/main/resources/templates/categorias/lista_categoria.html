@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{layout/base :: layout('Categorías', ~{::section})}">
+<body>
+<section class="cat-pagina">
+
+    <link rel="stylesheet" th:href="@{/css/categorias_css/lista_categoria.css}"
+          href="../../static/css/categorias_css/lista_categoria.css">
+
+    <!-- Encabezado -->
+    <header class="cat-encabezado">
+        <div>
+            <h1 class="cat-titulo">Categorías</h1>
+            <p class="cat-subtitulo">Géneros con los que se clasifican las películas.</p>
+        </div>
+
+        <a th:href="@{/categorias/nuevo}" class="cat-boton-nuevo">
+            <svg class="cat-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+            Nuevo
+        </a>
+    </header>
+
+    <!-- Avisos -->
+    <p th:if="${mensaje}" th:text="${mensaje}" class="cat-aviso cat-aviso--ok"></p>
+    <p th:if="${error}" th:text="${error}" class="cat-aviso cat-aviso--error"></p>
+
+    <!-- Buscador -->
+    <div class="cat-buscador">
+        <svg class="cat-buscador__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input id="buscar" type="search" placeholder="Buscar categoría" autocomplete="off"
+               class="cat-buscador__input">
+    </div>
+
+    <!-- Tabla -->
+    <div class="cat-tabla-caja">
+        <div class="cat-tabla-scroll">
+            <table class="cat-tabla">
+                <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Descripción</th>
+                    <th class="cat-col-derecha">Acciones</th>
+                </tr>
+                </thead>
+                <tbody id="filas"></tbody>
+            </table>
+        </div>
+
+        <p id="vacio" class="cat-vacio" hidden>No se encontraron categorías.</p>
+
+        <!-- Pie / paginación -->
+        <div class="cat-pie">
+            <span id="resumen">Mostrando 0–0 de 0</span>
+            <div class="cat-paginacion">
+                <button id="prev" type="button" aria-label="Página anterior" class="cat-paginacion__boton">
+                    <svg class="cat-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
+                <span id="pagina" class="cat-paginacion__actual">1 / 1</span>
+                <button id="next" type="button" aria-label="Página siguiente" class="cat-paginacion__boton">
+                    <svg class="cat-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== MODAL: crear / editar (solo se dibuja cuando abrirModal = true) ========== -->
+    <div th:if="${abrirModal}" id="modal-categoria" class="cat-modal"
+         role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+
+        <!-- Clic fuera = cerrar -->
+        <a th:href="@{/categorias}" class="cat-modal__fondo" aria-label="Cerrar"></a>
+
+        <div class="cat-modal__caja">
+
+            <!-- Cabecera -->
+            <div class="cat-modal__cabecera">
+                <h2 id="modal-titulo" class="cat-modal__titulo"
+                    th:text="${modo == 'editar'} ? 'Editar: categoría' : 'Nuevo: categoría'">Nuevo: categoría</h2>
+                <a th:href="@{/categorias}" aria-label="Cerrar" class="cat-modal__cerrar">
+                    <svg class="cat-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                </a>
+            </div>
+
+            <form th:action="@{${accion}}" th:object="${form}" method="post" class="cat-form" novalidate>
+
+                <p th:if="${errorModal}" th:text="${errorModal}" class="cat-aviso cat-aviso--error cat-aviso--modal"></p>
+
+                <!-- Nombre -->
+                <div class="cat-campo">
+                    <label for="nombre" class="cat-etiqueta">Nombre <span class="cat-req">*</span></label>
+                    <input id="nombre" type="text" th:field="*{nombre}" maxlength="80" autocomplete="off" autofocus
+                           class="cat-entrada">
+                    <p th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}" class="cat-error"></p>
+                </div>
+
+                <!-- Descripción -->
+                <div class="cat-campo">
+                    <label for="descripcion" class="cat-etiqueta">Descripción</label>
+                    <textarea id="descripcion" rows="3" maxlength="255" th:field="*{descripcion}"
+                              class="cat-entrada cat-entrada--area"></textarea>
+                    <p th:if="${#fields.hasErrors('descripcion')}" th:errors="*{descripcion}" class="cat-error"></p>
+                </div>
+
+                <!-- Acciones -->
+                <div class="cat-form__acciones">
+                    <a th:href="@{/categorias}" class="cat-volver">Volver</a>
+                    <button type="submit" class="cat-guardar">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Datos y rutas desde Thymeleaf (la lógica está en /js/lista_categoria.js) -->
+    <script th:inline="javascript">
+        window.CATEGORIAS    = /*[[${categorias}]]*/ null;          // lista de CategoriaResponse
+        window.URL_EDITAR    = /*[[@{/categorias}]]*/ '/categorias'; // → /categorias/{id}/editar
+        window.URL_API       = /*[[@{/api/categorias}]]*/ '/api/categorias';
+    </script>
+    <script th:src="@{/js/lista_categoria.js}" src="../../static/js/lista_categoria.js"></script>
+
+</section>
+</body>
+</html>

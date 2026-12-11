@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar sesión · Autocine</title>
+
+    <link rel="icon" th:href="@{/img/favicon.ico}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" th:href="@{/css/auth_css/login.css}" href="../../static/css/auth_css/login.css">
+</head>
+
+<body>
+
+<main class="auth-main">
+
+    <!-- Marca -->
+    <div class="auth-marca">
+        <div class="auth-marca__icono">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                <path d="M7 3v18M17 3v18M3 8h4M3 12h18M3 16h4M17 8h4M17 16h4"/>
+            </svg>
+        </div>
+        <span class="auth-marca__nombre">AUTOCINE</span>
+    </div>
+
+    <!-- Tarjeta -->
+    <section class="auth-tarjeta">
+
+        <h1 class="auth-titulo">Iniciar sesión</h1>
+        <p class="auth-subtitulo">Ingresa con tu correo y contraseña.</p>
+
+        <!-- Mensajes -->
+        <div th:if="${param.error}" role="alert" class="mensaje mensaje--error">
+            Correo o contraseña incorrectos.
+        </div>
+        <div th:if="${param.logout}" role="status" class="mensaje mensaje--exito">
+            Cerraste sesión correctamente.
+        </div>
+
+        <form th:action="@{/login}" method="post" class="auth-form">
+
+            <!-- Correo -->
+            <div class="campo">
+                <label for="username" class="campo__etiqueta">Correo electrónico</label>
+                <div class="campo__control">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="campo__icono"
+                         viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="5" width="18" height="14" rx="2"/>
+                        <path d="M3 7l9 6 9-6"/>
+                    </svg>
+                    <input id="username" name="username" type="email" required autocomplete="username"
+                           placeholder="ejemplo@autocine.com" class="campo__input">
+                </div>
+            </div>
+
+            <!-- Contraseña -->
+            <div class="campo">
+                <label for="password" class="campo__etiqueta">Contraseña</label>
+                <div class="campo__control">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="campo__icono"
+                         viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="4" y="11" width="16" height="10" rx="2"/>
+                        <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+                    </svg>
+                    <input id="password" name="password" type="password" required autocomplete="current-password"
+                           class="campo__input">
+                    <button type="button" id="toggle-password" class="campo__ojo"
+                            aria-label="Mostrar u ocultar contraseña">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <p class="auth-olvido">
+                <a href="#" class="auth-enlace">¿Olvidaste tu contraseña?</a>
+            </p>
+
+            <button type="submit" class="boton-principal">Ingresar</button>
+        </form>
+
+        <!-- Usuarios de ejemplo (solo desarrollo: eliminar en producción) -->
+        <div class="demo">
+            <p class="demo__titulo">Usuarios de ejemplo · Toca uno para llenar el formulario</p>
+            <div class="demo__grid">
+                <button type="button" class="demo-user"
+                        data-email="carlos.ramirez@correo.com" data-password="Cliente123">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="8" r="4"/>
+                        <path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>
+                    </svg>
+                    Cliente
+                </button>
+                <button type="button" class="demo-user"
+                        data-email="admin@cine.com" data-password="Admin12345">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6l8-3z"/>
+                        <path d="M9 12l2 2 4-4"/>
+                    </svg>
+                    Administrador
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <p class="auth-pie">
+        ¿Aún no tienes cuenta?
+        <a th:href="@{/register}" class="auth-enlace">Crear cuenta</a>
+    </p>
+</main>
+
+<script th:src="@{/js/login.js}" src="../../static/js/login.js"></script>
+
+</body>
+</html>

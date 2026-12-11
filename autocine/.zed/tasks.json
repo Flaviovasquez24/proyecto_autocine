@@ -1,0 +1,11 @@
+[
+  {
+    "label": "Spring Boot: Run",
+    "command": ".\\mvnw.cmd",
+    "args": [
+      "spring-boot:run"
+    ],
+    "use_new_terminal": true,
+    "allow_concurrent_runs": false
+  }
+]

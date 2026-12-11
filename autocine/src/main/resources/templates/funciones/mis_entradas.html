@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/base :: layout('Mis entradas', ~{::section})}">
+<body>
+<section class="ent-pagina">
+
+<link rel="stylesheet" th:href="@{/css/funciones_css/mis_entradas.css}"
+      href="../../static/css/funciones_css/mis_entradas.css">
+
+<div class="ent-contenedor">
+
+    <h1 class="ent-titulo">Mis entradas</h1>
+    <p class="ent-subtitulo">Tus reservas y el estado de cada una.</p>
+
+    <!-- Mensajes (flash) -->
+    <div th:if="${mensaje}" th:text="${mensaje}" role="status" class="ent-mensaje ent-mensaje--exito"></div>
+    <div th:if="${error}" th:text="${error}" role="alert" class="ent-mensaje ent-mensaje--error"></div>
+
+    <!-- Lista -->
+    <section class="ent-lista">
+
+        <article th:each="r : ${reservas}" class="ent-reserva">
+
+            <div class="ent-reserva__cabecera">
+                <span class="ent-reserva__codigo" th:text="'#' + ${r.codigo}">#RES-9038</span>
+
+                <span class="ent-estado"
+                      th:text="${r.estadoTexto}"
+                      th:classappend="${r.estado == 'CONFIRMADA'} ? 'ent-estado--confirmada'
+                                   : (${r.estado == 'INGRESO'}    ? 'ent-estado--ingreso'
+                                   : (${r.estado == 'CANCELADA'}  ? 'ent-estado--cancelada'
+                                   :                                ''))">
+                    Confirmada
+                </span>
+            </div>
+
+            <h2 class="ent-reserva__pelicula" th:text="${r.peliculaTitulo}">Robot Salvaje</h2>
+
+            <dl class="ent-detalles">
+                <div class="ent-detalles__item">
+                    <svg class="ent-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+                    <dd th:text="${#temporals.format(r.fechaHora, 'EEEE, dd ''de'' MMMM ''de'' yyyy · HH:mm') + ' hs'}">Martes, 10 de noviembre de 2026 · 23:45 hs</dd>
+                </div>
+                <div class="ent-detalles__item">
+                    <svg class="ent-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                    <dd th:text="${r.sedeNombre + ' · ' + r.salaNombre}">Sede Costa Verde · Pantalla 2</dd>
+                </div>
+                <div class="ent-detalles__item">
+                    <svg class="ent-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M3 13l2-6h14l2 6v4H3z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg>
+                    <dd th:text="${r.placa + ' · ' + r.ocupantes + (r.ocupantes == 1 ? ' ocupante' : ' ocupantes') + ' · Bahía ' + r.bahia}">AAA-706 · 4 ocupantes · Bahía B-10</dd>
+                </div>
+                <div class="ent-detalles__item">
+                    <svg class="ent-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16v10H4zM12 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0"/></svg>
+                    <dd th:text="${'Total estimado S/ ' + #numbers.formatDecimal(r.total, 1, 2, 'POINT') + ' · pago en garita'}">Total estimado S/ 127.00 · pago en garita</dd>
+                </div>
+            </dl>
+
+            <div class="ent-acciones"
+                 th:if="${r.estado == 'CONFIRMADA' or r.estado == 'INGRESO'}">
+
+                <button type="button" data-pase class="ent-boton-pase"
+                        th:attr="data-codigo=${r.codigo}, data-pelicula=${r.peliculaTitulo}, data-placa=${r.placa}, data-bahia=${r.bahia}">
+                    <svg class="ent-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h3v3h-3zM20 14v.01M14 20h6"/></svg>
+                    Ver pase
+                </button>
+
+                <form th:if="${r.estado == 'CONFIRMADA'}" th:action="@{/reservas/{id}/cancelar(id=${r.id})}" method="post"
+                      data-confirm="¿Seguro que deseas cancelar esta reserva?">
+                    <button type="submit" class="ent-boton-cancelar">
+                        <svg class="ent-icono ent-icono--xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                        Cancelar reserva
+                    </button>
+                </form>
+            </div>
+        </article>
+
+        <!-- Vacío -->
+        <div th:if="${#lists.isEmpty(reservas)}" class="ent-vacio">
+            <p class="ent-vacio__texto">Aún no tienes reservas.</p>
+            <a th:href="@{/peliculas}" class="ent-vacio__enlace">Ver cartelera</a>
+        </div>
+    </section>
+</div>
+
+<!-- Modal: pase -->
+<div id="modalPase" class="ent-modal" hidden role="dialog" aria-modal="true" aria-labelledby="paseTitulo">
+    <div class="ent-modal__caja">
+        <p class="ent-modal__etiqueta">Pase de ingreso</p>
+        <h3 id="paseTitulo" class="ent-modal__titulo"></h3>
+        <div id="paseQr" class="ent-qr"></div>
+        <p id="paseCodigo" class="ent-modal__codigo"></p>
+        <p id="paseDetalle" class="ent-modal__detalle"></p>
+        <button type="button" data-cerrar-pase class="ent-modal__cerrar">Cerrar</button>
+    </div>
+</div>
+
+<script th:src="@{/js/mis_entradas.js}"></script>
+</section>
+</body>
+</html>

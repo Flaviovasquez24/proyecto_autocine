@@ -1,0 +1,737 @@
+/* ==========================================================
+   Autocine · funciones/lista_funcion.html  (CSS puro)
+   Ubicación: static/css/funciones_css/lista_funcion.css
+   ========================================================== */
+
+.fun-pagina {
+    --fun-superficie: #161e2e;
+    --fun-superficie-hover: #1f2937;
+    --fun-borde: #1f2937;
+    --fun-texto: #f3f4f6;
+    --fun-texto-suave: #d1d5db;
+    --fun-texto-tenue: #9ca3af;
+    --fun-naranja-400: #fb923c;
+    --fun-naranja-500: #f97316;
+    --fun-naranja-600: #ea580c;
+    --fun-naranja-700: #c2410c;
+
+    min-height: 100vh;
+    padding: 1.5rem;
+    color: var(--fun-texto);
+}
+
+.fun-pagina *,
+.fun-pagina *::before,
+.fun-pagina *::after {
+    box-sizing: border-box;
+}
+
+/* ---------- Iconos ---------- */
+.fun-icono {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+}
+
+.fun-icono--lg {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+/* ---------- Cabecera ---------- */
+.fun-cabecera {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+@media (min-width: 768px) {
+    .fun-cabecera {
+        flex-direction: row;
+        align-items: center;
+    }
+}
+
+.fun-titulo {
+    margin: 0;
+    font-size: 1.875rem;
+    line-height: 2.25rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: #fff;
+}
+
+.fun-subtitulo {
+    margin: 0.25rem 0 0;
+    font-size: 0.875rem;
+    color: var(--fun-texto-tenue);
+}
+
+.fun-boton-nuevo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1rem;
+    border-radius: 0.75rem;
+    background: var(--fun-naranja-600);
+    color: #fff;
+    font-weight: 500;
+    text-decoration: none;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+    transition: background-color 0.15s ease;
+}
+
+.fun-boton-nuevo:hover {
+    background: var(--fun-naranja-700);
+}
+
+.fun-boton-nuevo:focus-visible {
+    outline: 2px solid #fdba74;
+    outline-offset: 2px;
+}
+
+/* ---------- Filtros ---------- */
+.fun-filtros {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+@media (min-width: 1024px) {
+    .fun-filtros {
+        flex-direction: row;
+        align-items: center;
+    }
+}
+
+/* Selector de días */
+.fun-dias {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding-bottom: 0.5rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.fun-dias::-webkit-scrollbar {
+    display: none;
+}
+
+.fun-dia {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 85px;
+    padding: 0.625rem 1rem;
+    border: 1px solid var(--fun-borde);
+    border-radius: 1rem;
+    background: var(--fun-superficie);
+    color: var(--fun-texto-suave);
+    font: inherit;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.fun-dia:hover {
+    background: var(--fun-superficie-hover);
+}
+
+.fun-dia__etiqueta {
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--fun-texto-tenue);
+}
+
+.fun-dia__fecha {
+    margin-top: 0.125rem;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.fun-dia--activo,
+.fun-dia--activo:hover {
+    border-color: transparent;
+    background: var(--fun-naranja-600);
+    color: #fff;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+}
+
+.fun-dia--activo .fun-dia__etiqueta {
+    font-weight: 600;
+    color: inherit;
+    opacity: 0.9;
+}
+
+/* Filtro de pantalla */
+.fun-filtro-pantalla {
+    width: 100%;
+}
+
+@media (min-width: 1024px) {
+    .fun-filtro-pantalla {
+        width: 16rem;
+    }
+}
+
+.fun-filtro-pantalla__etiqueta {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--fun-texto-tenue);
+}
+
+.fun-select-caja {
+    position: relative;
+}
+
+.fun-select {
+    width: 100%;
+    padding: 0.625rem 1rem;
+    border: 1px solid var(--fun-borde);
+    border-radius: 0.75rem;
+    background: var(--fun-superficie);
+    color: #e5e7eb;
+    font: inherit;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.fun-select:focus {
+    outline: none;
+    border-color: var(--fun-naranja-500);
+}
+
+.fun-select-caja__flecha {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    padding: 0 1rem;
+    color: var(--fun-texto-tenue);
+    pointer-events: none;
+}
+
+/* ---------- Bloques por pantalla ---------- */
+.fun-bloques {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.fun-bloque--separado {
+    padding-top: 1rem;
+}
+
+.fun-bloque__cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--fun-borde);
+}
+
+.fun-bloque__nombre {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+}
+
+.fun-bloque__titulo {
+    margin: 0;
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.fun-bloque__detalle {
+    font-size: 0.875rem;
+    color: var(--fun-texto-tenue);
+}
+
+.fun-fm {
+    padding: 0.25rem 0.75rem;
+    border: 1px solid rgba(249, 115, 22, 0.2);
+    border-radius: 0.5rem;
+    background: #221c16;
+    color: var(--fun-naranja-400);
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+/* ---------- Lista de funciones ---------- */
+.fun-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.fun-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem;
+    border: 1px solid rgba(31, 41, 55, 0.6);
+    border-radius: 0.75rem;
+    background: rgba(22, 30, 46, 0.4);
+    transition: background-color 0.15s ease;
+}
+
+.fun-item:hover {
+    background: rgba(22, 30, 46, 0.8);
+}
+
+@media (min-width: 1024px) {
+    .fun-item {
+        flex-direction: row;
+        align-items: center;
+    }
+}
+
+.fun-item__izq {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.fun-item__hora {
+    width: 4rem;
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: #fff;
+}
+
+.fun-item__titulo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.fun-item__pelicula {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.fun-item__precio {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 0.75rem;
+    color: var(--fun-texto-tenue);
+}
+
+/* Insignias */
+.fun-badge {
+    padding: 0.125rem 0.625rem;
+    border: 1px solid;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.fun-badge--programada {
+    border-color: rgba(6, 95, 70, 0.5);
+    background: #022c22;
+    color: #34d399;
+}
+
+.fun-badge--cupo {
+    border-color: rgba(217, 119, 6, 0.3);
+    background: #262115;
+    color: #fcd34d;
+}
+
+/* Derecha: aforo + acciones */
+.fun-item__der {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+    .fun-item__der {
+        width: auto;
+        justify-content: flex-end;
+    }
+}
+
+.fun-aforo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.fun-aforo__etiqueta {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--fun-texto-tenue);
+}
+
+.fun-aforo__barra {
+    width: 7rem;
+    height: 0.5rem;
+    overflow: hidden;
+    border-radius: 9999px;
+    background: var(--fun-borde);
+}
+
+.fun-aforo__relleno {
+    height: 100%;
+    border-radius: 9999px;
+    background: var(--fun-naranja-500);
+}
+
+.fun-aforo__cifra {
+    width: 2.5rem;
+    text-align: right;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--fun-texto-suave);
+}
+
+/* Acciones */
+.fun-acciones {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.fun-accion {
+    padding: 0.5rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background: none;
+    color: var(--fun-texto-tenue);
+    line-height: 0;
+    cursor: pointer;
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.fun-accion:hover {
+    background: var(--fun-borde);
+    color: #fff;
+}
+
+.fun-accion--eliminar:hover {
+    background: rgba(239, 68, 68, 0.1);
+    color: #f87171;
+}
+/* ==========================================================
+   Añadidos: datos dinámicos (día como enlace, alertas, estados)
+   ========================================================== */
+
+/* Los días ahora son enlaces <a> */
+a.fun-dia {
+    text-decoration: none;
+}
+
+/* Filtro de pantalla como formulario GET */
+form.fun-filtro-pantalla {
+    margin: 0;
+}
+
+/* Insignias de estado */
+.fun-badge--bloqueada {
+    border-color: rgba(185, 28, 28, 0.4);
+    background: #2a1515;
+    color: #f87171;
+}
+
+.fun-badge--finalizada {
+    border-color: rgba(75, 85, 99, 0.5);
+    background: #1a1f29;
+    color: var(--fun-texto-tenue);
+}
+
+/* Acciones: botones dentro de <form> y editar como <a> */
+.fun-acciones form {
+    margin: 0;
+    display: flex;
+}
+
+a.fun-accion {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
+/* Mensajes flash */
+.fun-alert {
+    margin: 0 0 1rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid;
+    border-radius: 0.75rem;
+    font-size: 0.875rem;
+}
+
+.fun-alert--ok {
+    border-color: rgba(6, 95, 70, 0.5);
+    background: #022c22;
+    color: #34d399;
+}
+
+.fun-alert--error {
+    border-color: rgba(185, 28, 28, 0.4);
+    background: #2a1515;
+    color: #f87171;
+}
+
+/* Estado vacío */
+.fun-vacio {
+    margin: 0;
+    padding: 2rem 1rem;
+    border: 1px dashed var(--fun-borde);
+    border-radius: 0.75rem;
+    text-align: center;
+    color: var(--fun-texto-tenue);
+}
+
+/* ==========================================================
+   MODAL crear / editar función (mismo diseño que el de películas)
+   ========================================================== */
+.fm-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background-color: rgba(0, 0, 0, 0.7);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+}
+
+/* Clic fuera = cerrar */
+.fm-modal-overlay {
+    position: absolute;
+    inset: 0;
+}
+
+.fm-modal-box {
+    position: relative;
+    width: 100%;
+    max-width: 32rem;
+    max-height: 92vh;
+    overflow-y: auto;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 1rem;
+    background-color: #1c1f29;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.fm-modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.fm-modal-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.fm-modal-close {
+    display: flex;
+    padding: 0.25rem;
+    border-radius: 0.25rem;
+    color: #94a3b8;
+    transition: color 0.15s ease;
+}
+
+.fm-modal-close:hover {
+    color: #ffffff;
+}
+
+/* ---------- Formulario ---------- */
+.fm-form {
+    padding: 1.25rem 1.5rem 1.5rem;
+}
+
+.fm-row {
+    margin-top: 1.25rem;
+}
+
+.fm-row-2 {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    margin-top: 1.25rem;
+}
+
+@media (min-width: 640px) {
+    .fm-row-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.fm-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #cbd5e1;
+}
+
+.fm-req {
+    color: #f97316;
+}
+
+.fm-input {
+    display: block;
+    width: 100%;
+    margin-top: 0.5rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0.75rem;
+    background-color: #14171f;
+    font-family: inherit;
+    font-size: 0.875rem;
+    color: #ffffff;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.fm-input::placeholder {
+    color: #64748b;
+}
+
+.fm-input:focus {
+    border-color: rgba(249, 115, 22, 0.6);
+    box-shadow: 0 0 0 1px rgba(249, 115, 22, 0.4);
+}
+
+.fm-input[type="date"] {
+    color-scheme: dark;
+}
+
+.fm-textarea {
+    resize: none;
+}
+
+/* Select con flecha propia */
+.fm-select-wrap {
+    position: relative;
+    margin-top: 0.5rem;
+}
+
+.fm-select-wrap .fm-input {
+    margin-top: 0;
+}
+
+.fm-select {
+    padding-right: 2.5rem;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.fm-select-arrow {
+    position: absolute;
+    top: 50%;
+    right: 0.75rem;
+    width: 1rem;
+    height: 1rem;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    pointer-events: none;
+}
+
+.fm-error {
+    margin-top: 0.25rem;
+    font-size: 11px;
+    color: #f87171;
+}
+
+/* Checkbox "Activa" */
+.fm-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    margin-top: 1.25rem;
+    font-size: 0.875rem;
+    color: #e2e8f0;
+    cursor: pointer;
+}
+
+.fm-check input {
+    width: 1rem;
+    height: 1rem;
+    accent-color: #f97316;
+    cursor: pointer;
+}
+
+/* Botones del formulario */
+.fm-form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 1.25rem;
+    margin-top: 1.75rem;
+}
+
+.fm-link-back {
+    font-size: 0.875rem;
+    color: #cbd5e1;
+    transition: color 0.15s ease;
+}
+
+.fm-link-back:hover {
+    color: #ffffff;
+}
+
+.fm-btn-save {
+    padding: 0.625rem 1.5rem;
+    border: 0;
+    border-radius: 0.75rem;
+    background-image: linear-gradient(to right, #f97316, #ea580c);
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #ffffff;
+    transition: filter 0.15s ease;
+}
+
+.fm-btn-save:hover {
+    background-image: linear-gradient(to right, #fb923c, #f97316);
+}
+
+.fm-btn-save:focus {
+    outline: none;
+}
+
+.fm-btn-save:focus-visible {
+    outline: 2px solid #fdba74;
+}
+/* Ajustes propios del modal de funciones */
+.fm-modal-title { margin: 0; }
+.fm-modal-close,
+.fm-link-back { text-decoration: none; }
+.fm-input[type="datetime-local"] { color-scheme: dark; }
+.fm-form .fm-row:first-of-type { margin-top: 0; }
+.fun-alert--modal { margin: 0 0 1rem; }

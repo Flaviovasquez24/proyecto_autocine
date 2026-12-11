@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/base :: layout('Salas', ~{::content})}">
+<head>
+    <title>Salas</title>
+</head>
+<body>
+<div th:fragment="content" class="ps-page">
+
+    <link rel="stylesheet" th:href="@{/css/salas_css/lista_sala.css}"
+          href="../../static/css/salas_css/lista_sala.css">
+
+    <!-- Cabecera de la sección -->
+    <div class="ps-header">
+        <div>
+            <h1 class="ps-title">Salas</h1>
+            <p class="ps-subtitle">Pantallas de cada sede, con su capacidad y su frecuencia FM.</p>
+        </div>
+        <a th:href="@{/salas/nuevo}" class="ps-btn-new">
+            <svg xmlns="http://www.w3.org/2000/svg" class="ps-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+            Nuevo
+        </a>
+    </div>
+
+    <!-- Avisos -->
+    <p th:if="${mensaje}" th:text="${mensaje}" role="status" class="ps-alert ps-alert--ok"></p>
+    <p th:if="${error}" th:text="${error}" role="alert" class="ps-alert ps-alert--error"></p>
+
+    <!-- Barra de Búsqueda (Enter para buscar) -->
+    <div class="ps-search-bar">
+        <form th:action="@{/salas}" method="get" class="ps-search">
+            <span class="ps-search-icon">
+                <svg class="ps-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            </span>
+            <input type="text" name="q" th:value="${q}" placeholder="Buscar sala" autocomplete="off" class="ps-search-input"/>
+        </form>
+    </div>
+
+    <!-- Tabla de Salas -->
+    <div class="ps-table-wrap">
+        <table class="ps-table">
+            <thead>
+                <tr>
+                    <th>Pantalla</th>
+                    <th>Sede</th>
+                    <th>Tipo</th>
+                    <th>Bahías</th>
+                    <th>FM</th>
+                    <th>Estado</th>
+                    <th class="ps-right">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="s : ${salas}">
+                    <td class="ps-cell-name" th:text="${s.nombre}">Pantalla 1</td>
+                    <td class="ps-cell" th:text="${s.sedeNombre}">Sede Costa Verde</td>
+                    <td class="ps-cell" th:text="${s.tipo.etiqueta}">2D</td>
+                    <td class="ps-cell" th:text="${s.capacidad}">60</td>
+                    <td class="ps-cell"
+                        th:text="${s.frecuenciaFm != null} ? ${#numbers.formatDecimal(s.frecuenciaFm, 1, 1, 'POINT')} : '—'">98.5</td>
+                    <td>
+                        <span th:if="${s.estado}" class="ps-badge ps-badge--activo">Activo</span>
+                        <span th:unless="${s.estado}" class="ps-badge ps-badge--inactivo">Inactivo</span>
+                    </td>
+                    <td class="ps-right">
+                        <div class="ps-actions">
+                            <a th:href="@{/salas/{id}/editar(id=${s.id})}" class="ps-action ps-action--edit" title="Editar" aria-label="Editar sala">
+                                <svg class="ps-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+                            </a>
+                            <form th:action="@{/salas/{id}/eliminar(id=${s.id})}" method="post"
+                                  onsubmit="return confirm('¿Eliminar esta sala?');">
+                                <button type="submit" class="ps-action ps-action--delete" title="Eliminar" aria-label="Eliminar sala">
+                                    <svg class="ps-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                                </button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+
+                <!-- Vacío -->
+                <tr th:if="${#lists.isEmpty(salas)}">
+                    <td colspan="7" class="ps-empty">No se encontraron salas.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Paginación inferior -->
+    <div class="ps-pager">
+        <span th:text="${'Mostrando ' + mostrandoDesde + '–' + mostrandoHasta + ' de ' + total}">Mostrando 1–2 de 2</span>
+        <div class="ps-pager-nav">
+            <a th:if="${pagina > 1}" th:href="@{/salas(page=${pagina - 1},q=${q})}" class="ps-pager-btn" aria-label="Página anterior">
+                <svg class="ps-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            </a>
+            <span th:unless="${pagina > 1}" class="ps-pager-btn ps-pager-btn--off" aria-hidden="true">
+                <svg class="ps-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            </span>
+
+            <span class="ps-pager-page" th:text="${pagina + ' / ' + paginas}">1 / 1</span>
+
+            <a th:if="${pagina < paginas}" th:href="@{/salas(page=${pagina + 1},q=${q})}" class="ps-pager-btn" aria-label="Página siguiente">
+                <svg class="ps-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </a>
+            <span th:unless="${pagina < paginas}" class="ps-pager-btn ps-pager-btn--off" aria-hidden="true">
+                <svg class="ps-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </span>
+        </div>
+    </div>
+
+    <!-- ========== MODAL: crear / editar (solo se dibuja cuando abrirModal = true) ========== -->
+    <div th:if="${abrirModal}" class="sm-modal"
+         role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+
+        <!-- Clic fuera = cerrar -->
+        <a th:href="@{/salas}" class="sm-modal-overlay" aria-label="Cerrar"></a>
+
+        <div class="sm-modal-box">
+
+            <!-- Cabecera -->
+            <div class="sm-modal-head">
+                <h2 id="modal-titulo" class="sm-modal-title"
+                    th:text="${modo == 'editar'} ? 'Editar sala' : 'Nueva sala'">Nueva sala</h2>
+                <a th:href="@{/salas}" aria-label="Cerrar" class="sm-modal-close">
+                    <svg class="ps-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                </a>
+            </div>
+
+            <form th:action="@{${accion}}" th:object="${form}" method="post" class="sm-form">
+
+                <p th:if="${errorModal}" th:text="${errorModal}" class="ps-alert ps-alert--error ps-alert--modal"></p>
+
+                <!-- Nombre -->
+                <div class="sm-row">
+                    <label for="nombre" class="sm-label">
+                        Nombre de la pantalla <span class="sm-req">*</span>
+                    </label>
+                    <input id="nombre" type="text" th:field="*{nombre}" maxlength="50" autocomplete="off" autofocus
+                           placeholder="Pantalla 1" class="sm-input">
+                    <p th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}" class="sm-error"></p>
+                </div>
+
+                <!-- Sede + Tipo -->
+                <div class="sm-row-2">
+                    <div>
+                        <label for="sedeId" class="sm-label">
+                            Sede <span class="sm-req">*</span>
+                        </label>
+                        <div class="sm-select-wrap">
+                            <select id="sedeId" th:field="*{sedeId}" class="sm-input sm-select">
+                                <option value="">Selecciona…</option>
+                                <option th:each="sd : ${sedes}" th:value="${sd.id}" th:text="${sd.nombre}">Sede</option>
+                            </select>
+                            <svg class="sm-select-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+                        </div>
+                        <p th:if="${#fields.hasErrors('sedeId')}" th:errors="*{sedeId}" class="sm-error"></p>
+                    </div>
+
+                    <div>
+                        <label for="tipo" class="sm-label">
+                            Tipo <span class="sm-req">*</span>
+                        </label>
+                        <div class="sm-select-wrap">
+                            <select id="tipo" th:field="*{tipo}" class="sm-input sm-select">
+                                <option value="">Selecciona…</option>
+                                <option th:each="t : ${tipos}" th:value="${t.name()}" th:text="${t.etiqueta}">2D</option>
+                            </select>
+                            <svg class="sm-select-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+                        </div>
+                        <p th:if="${#fields.hasErrors('tipo')}" th:errors="*{tipo}" class="sm-error"></p>
+                    </div>
+                </div>
+
+                <!-- Bahías + FM -->
+                <div class="sm-row-2">
+                    <div>
+                        <label for="capacidad" class="sm-label">
+                            Bahías (capacidad) <span class="sm-req">*</span>
+                        </label>
+                        <input id="capacidad" type="number" min="1" th:field="*{capacidad}" class="sm-input">
+                        <p th:if="${#fields.hasErrors('capacidad')}" th:errors="*{capacidad}" class="sm-error"></p>
+                    </div>
+
+                    <div>
+                        <label for="frecuenciaFm" class="sm-label">Frecuencia FM</label>
+                        <input id="frecuenciaFm" type="number" min="76" max="108" step="0.1" th:field="*{frecuenciaFm}"
+                               placeholder="98.5" class="sm-input">
+                        <p th:if="${#fields.hasErrors('frecuenciaFm')}" th:errors="*{frecuenciaFm}" class="sm-error"></p>
+                    </div>
+                </div>
+
+                <!-- Activa -->
+                <label class="sm-check">
+                    <input type="checkbox" th:field="*{estado}">
+                    Activa
+                </label>
+
+                <!-- Acciones -->
+                <div class="sm-form-actions">
+                    <a th:href="@{/salas}" class="sm-link-back">Volver</a>
+                    <button type="submit" class="sm-btn-save">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

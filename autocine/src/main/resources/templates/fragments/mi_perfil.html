@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/base :: layout('Mi perfil', ~{::section})}">
+<body>
+<section class="perf-pagina">
+
+<link rel="stylesheet" th:href="@{/css/fragments_css/mi_perfil.css}"
+      href="../../static/css/fragments_css/mi_perfil.css">
+
+<div class="perf-contenedor">
+
+    <!-- Encabezado -->
+    <header class="perf-encabezado">
+        <span class="perf-etiqueta">
+            <svg class="perf-icono perf-icono--xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M14 9h4M14 13h4M6 17c.5-2 5.5-2 6 0"/></svg>
+            Área personal · <span th:text="${usuario.rol == 'ADMIN'} ? 'Administrador' : 'Cliente'">Cliente</span>
+        </span>
+        <h1 class="perf-titulo">Mi perfil</h1>
+        <p class="perf-subtitulo">Gestiona tus datos personales y credenciales.</p>
+    </header>
+
+    <!-- Mensajes (flash) -->
+    <div th:if="${mensaje}" th:text="${mensaje}" role="status" class="perf-mensaje perf-mensaje--exito"></div>
+    <div th:if="${error}" th:text="${error}" role="alert" class="perf-mensaje perf-mensaje--error"></div>
+
+    <!-- ====== Información personal ====== -->
+    <section class="perf-tarjeta perf-tarjeta--primera">
+        <div class="perf-tarjeta__cabecera">
+            <div class="perf-tarjeta__icono">
+                <svg class="perf-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/></svg>
+            </div>
+            <div>
+                <h2 class="perf-tarjeta__titulo">Información personal</h2>
+                <p class="perf-tarjeta__desc">Tus datos básicos de contacto</p>
+            </div>
+        </div>
+
+        <!-- Foto -->
+        <div class="perf-foto">
+            <div id="iniciales" aria-hidden="true" class="perf-avatar">MS</div>
+            <div>
+                <p class="perf-foto__titulo">Foto de perfil</p>
+                <p class="perf-foto__desc">Por ahora se muestran tus iniciales.</p>
+                <button type="button" disabled class="perf-boton-subir">
+                    <svg class="perf-icono perf-icono--xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>
+                    Subir nueva imagen · próximamente
+                </button>
+            </div>
+        </div>
+
+        <form id="formDatos" th:action="@{/perfil}" method="post" class="perf-form" novalidate>
+            <div class="perf-campo">
+                <label for="nombre" class="perf-campo__etiqueta">Nombre completo <span class="perf-campo__obligatorio">*</span></label>
+                <div class="perf-campo__control">
+                    <svg class="perf-campo__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M14 9h4M14 13h4"/></svg>
+                    <input id="nombre" name="nombre" type="text" maxlength="100" required autocomplete="name"
+                           th:value="${usuario.nombre}" value="Mateo Silva Herrera"
+                           class="perf-input">
+                </div>
+                <p data-error="nombre" class="perf-campo__error" hidden></p>
+            </div>
+
+            <div class="perf-campo">
+                <label for="email" class="perf-campo__etiqueta">Correo electrónico <span class="perf-campo__obligatorio">*</span></label>
+                <div class="perf-campo__control">
+                    <svg class="perf-campo__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+                    <input id="email" name="email" type="email" maxlength="120" required autocomplete="email"
+                           th:value="${usuario.email}" value="cliente@autocine.pe"
+                           class="perf-input">
+                </div>
+                <p data-error="email" class="perf-campo__error" hidden></p>
+            </div>
+
+            <div class="perf-acciones">
+                <button type="submit" class="perf-boton perf-boton--principal">
+                    <svg class="perf-icono perf-icono--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>
+                    Guardar cambios
+                </button>
+            </div>
+        </form>
+    </section>
+
+    <!-- ====== Seguridad ====== -->
+    <section class="perf-tarjeta">
+        <div class="perf-tarjeta__cabecera">
+            <div class="perf-tarjeta__icono">
+                <svg class="perf-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+            </div>
+            <div>
+                <h2 class="perf-tarjeta__titulo">Seguridad y contraseña</h2>
+                <p class="perf-tarjeta__desc">Protege el acceso a tu cuenta</p>
+            </div>
+        </div>
+
+        <form id="formPassword" th:action="@{/perfil/password}" method="post" class="perf-form" novalidate>
+
+            <div class="perf-campo" th:each="campo : ${ {
+                    {'passwordActual',  'Contraseña actual',        'Ingresa tu clave actual',  'current-password'},
+                    {'passwordNueva',   'Nueva contraseña',         'Mínimo 8 caracteres',      'new-password'},
+                    {'passwordConfirma','Confirmar nueva contraseña','Repite la nueva contraseña','new-password'} } }">
+                <label th:for="${campo[0]}" th:text="${campo[1]}" class="perf-campo__etiqueta"></label>
+                <div class="perf-campo__control">
+                    <svg class="perf-campo__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+                    <input th:id="${campo[0]}" th:name="${campo[0]}" type="password" required
+                           th:placeholder="${campo[2]}" th:autocomplete="${campo[3]}"
+                           class="perf-input perf-input--clave">
+                    <button type="button" data-toggle-pass th:attr="data-target=${campo[0]}" aria-label="Mostrar u ocultar contraseña"
+                            class="perf-campo__ojo">
+                        <svg class="perf-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </button>
+                </div>
+                <p th:if="${campo[0] == 'passwordNueva'}" class="perf-campo__ayuda">Usa al menos 8 caracteres, con letras y números.</p>
+                <p th:attr="data-error=${campo[0]}" class="perf-campo__error" hidden></p>
+            </div>
+
+            <div class="perf-acciones">
+                <button type="submit" class="perf-boton perf-boton--secundario">
+                    <svg class="perf-icono perf-icono--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+                    Actualizar contraseña
+                </button>
+            </div>
+        </form>
+    </section>
+
+    <!-- ====== Vehículo ====== -->
+    <section class="perf-tarjeta perf-tarjeta--vehiculo">
+        <div class="perf-vehiculo">
+            <div class="perf-tarjeta__icono perf-tarjeta__icono--grande">
+                <svg class="perf-icono perf-icono--lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M3 13l2-6h14l2 6v4H3z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg>
+            </div>
+            <div>
+                <p class="perf-vehiculo__etiqueta">Acceso rápido en garita</p>
+                <p class="perf-vehiculo__nombre" th:text="${vehiculo != null} ? ${vehiculo.descripcion} : 'Sin vehículo registrado'">Toyota RAV4 Blanco</p>
+                <p class="perf-vehiculo__placa" th:if="${vehiculo != null}">Placa registrada: <strong th:text="${vehiculo.placa}">ABC-789</strong></p>
+            </div>
+        </div>
+        <a th:href="@{/perfil/vehiculo}" class="perf-boton-vehiculo">
+            <svg class="perf-icono perf-icono--xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg>
+            Modificar vehículo
+        </a>
+    </section>
+
+    <!-- Cerrar sesión -->
+    <form th:action="@{/logout}" method="post" class="perf-salir">
+        <button type="submit" class="perf-salir__boton">
+            <svg class="perf-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M15 8l4 4-4 4M19 12H9"/></svg>
+            Cerrar sesión
+        </button>
+    </form>
+</div>
+
+<script th:src="@{/js/mi_perfil.js}"></script>
+</section>
+</body>
+</html>

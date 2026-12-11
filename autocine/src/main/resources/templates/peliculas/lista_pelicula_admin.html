@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{layout/base :: layout('Cartelera', ~{::section})}">
+<body>
+<section>
+
+    <link rel="stylesheet" th:href="@{/css/peliculas_css/lista_pelicula_admin.css}"
+          href="../../static/css/peliculas_css/lista_pelicula_admin.css">
+
+    <!-- Encabezado -->
+    <header class="pa-header">
+        <div>
+            <h1 class="pa-title">Cartelera</h1>
+            <p class="pa-subtitle">Administra las películas que ve el público.</p>
+        </div>
+
+        <a th:href="@{/peliculas/nuevo}" class="pa-btn-primary">
+            <svg class="pa-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+            Nueva película
+        </a>
+    </header>
+
+    <!-- Avisos -->
+    <p th:if="${mensaje}" th:text="${mensaje}" class="pa-alert pa-alert--ok"></p>
+    <p th:if="${error}" th:text="${error}" class="pa-alert pa-alert--error"></p>
+
+    <!-- Filtros -->
+    <div class="pa-filtros">
+        <div class="pa-chips">
+            <a th:href="@{/peliculas(q=${q != '' ? q : null})}"
+               th:class="${filtro == 'todas'} ? 'pa-chip pa-chip--active' : 'pa-chip'">
+                Todas ([[${nTodas}]])</a>
+            <a th:href="@{/peliculas(estado='cartelera', q=${q != '' ? q : null})}"
+               th:class="${filtro == 'cartelera'} ? 'pa-chip pa-chip--active' : 'pa-chip'">
+                En cartelera ([[${nCartelera}]])</a>
+            <a th:href="@{/peliculas(estado='proximamente', q=${q != '' ? q : null})}"
+               th:class="${filtro == 'proximamente'} ? 'pa-chip pa-chip--active' : 'pa-chip'">
+                Próximamente ([[${nProximamente}]])</a>
+            <a th:href="@{/peliculas(estado='archivada', q=${q != '' ? q : null})}"
+               th:class="${filtro == 'archivada'} ? 'pa-chip pa-chip--active' : 'pa-chip'">
+                Archivadas ([[${nArchivadas}]])</a>
+        </div>
+
+        <!-- Buscador (Enter para buscar) -->
+        <form th:action="@{/peliculas}" method="get" class="pa-search">
+            <input type="hidden" name="estado" th:if="${filtro != 'todas'}" th:value="${filtro}">
+            <svg class="pa-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+            <input type="search" name="q" th:value="${q}" placeholder="Buscar película" autocomplete="off"
+                   class="pa-search-input">
+        </form>
+    </div>
+
+    <!-- Grilla de películas -->
+    <div class="pa-grid">
+
+        <article th:each="p : ${peliculas}" class="pa-card">
+
+            <!-- Póster -->
+            <div class="pa-card-poster">
+                <img th:if="${p.imagenUrl != null and !#strings.isEmpty(p.imagenUrl)}"
+                     th:src="${p.imagenUrl}" th:alt="'Póster de ' + ${p.titulo}" loading="lazy"
+                     data-quitar-si-falla>
+            </div>
+
+            <div class="pa-card-body">
+                <h3 class="pa-card-title" th:text="${p.titulo}" th:title="${p.titulo}">Título</h3>
+
+                <p class="pa-card-meta">
+                    <span th:text="${p.categoriaNombre}">Categoría</span>
+                    <span th:if="${p.duracionMin != null}"> · <span th:text="${p.duracionMin} + ' min'">100 min</span></span>
+                    <span th:if="${p.clasificacion != null and !#strings.isEmpty(p.clasificacion)}"> · <span th:text="${p.clasificacion}">+14</span></span>
+                </p>
+
+                <!-- Estado -->
+                <th:block th:switch="${estados[p.id]}">
+                    <span th:case="'cartelera'" class="pa-status pa-status--cartelera">En cartelera</span>
+                    <span th:case="'proximamente'" class="pa-status pa-status--proximamente">Próximamente</span>
+                    <span th:case="*" class="pa-status pa-status--archivada">Archivada</span>
+                </th:block>
+
+                <!-- Acciones -->
+                <div class="pa-actions">
+                    <a th:href="@{/peliculas/{id}/editar(id=${p.id})}" class="pa-btn-edit">
+                        <svg class="pa-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>
+                        Editar ficha
+                    </a>
+
+                    <form th:action="@{/peliculas/{id}/eliminar(id=${p.id})}" method="post"
+                          data-confirmar="¿Eliminar esta película?">
+                        <button type="submit" title="Eliminar" aria-label="Eliminar película" class="pa-btn-delete">
+                            <svg class="pa-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </article>
+    </div>
+
+    <p th:if="${#lists.isEmpty(peliculas)}" class="pa-empty">
+        No se encontraron películas.
+    </p>
+
+    <!-- ========== MODAL: crear / editar (solo se dibuja cuando abrirModal = true) ========== -->
+    <div th:if="${abrirModal}" class="pa-modal"
+         role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+
+        <!-- Clic fuera = cerrar -->
+        <a th:href="@{/peliculas}" class="pa-modal-overlay" aria-label="Cerrar"></a>
+
+        <div class="pa-modal-box">
+
+            <!-- Cabecera -->
+            <div class="pa-modal-head">
+                <h2 id="modal-titulo" class="pa-modal-title"
+                    th:text="${modo == 'editar'} ? 'Editar película' : 'Nueva película'">Nueva película</h2>
+                <a th:href="@{/peliculas}" aria-label="Cerrar" class="pa-modal-close">
+                    <svg class="pa-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                </a>
+            </div>
+
+            <form th:action="@{${accion}}" th:object="${form}" method="post" class="pa-form">
+
+                <p th:if="${errorModal}" th:text="${errorModal}" class="pa-alert pa-alert--error pa-alert--modal"></p>
+
+                <!-- Título -->
+                <div>
+                    <label for="titulo" class="pa-label">
+                        Título <span class="pa-req">*</span>
+                    </label>
+                    <input id="titulo" type="text" th:field="*{titulo}" maxlength="150" autocomplete="off" autofocus
+                           class="pa-input">
+                    <p th:if="${#fields.hasErrors('titulo')}" th:errors="*{titulo}" class="pa-error"></p>
+                </div>
+
+                <!-- Categoría + Duración -->
+                <div class="pa-row-2">
+                    <div>
+                        <label for="categoriaId" class="pa-label">
+                            Categoría <span class="pa-req">*</span>
+                        </label>
+                        <div class="pa-select-wrap">
+                            <select id="categoriaId" th:field="*{categoriaId}" class="pa-input pa-select">
+                                <option value="">Selecciona…</option>
+                                <option th:each="c : ${categorias}" th:value="${c.id}" th:text="${c.nombre}">Categoría</option>
+                            </select>
+                            <svg class="pa-select-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+                        </div>
+                        <p th:if="${#fields.hasErrors('categoriaId')}" th:errors="*{categoriaId}" class="pa-error"></p>
+                    </div>
+
+                    <div>
+                        <label for="duracionMin" class="pa-label">
+                            Duración (min) <span class="pa-req">*</span>
+                        </label>
+                        <input id="duracionMin" type="number" min="1" th:field="*{duracionMin}" class="pa-input">
+                        <p th:if="${#fields.hasErrors('duracionMin')}" th:errors="*{duracionMin}" class="pa-error"></p>
+                    </div>
+                </div>
+
+                <!-- Clasificación + Estreno -->
+                <div class="pa-row-2">
+                    <div>
+                        <label for="clasificacion" class="pa-label">Clasificación</label>
+                        <input id="clasificacion" type="text" th:field="*{clasificacion}" maxlength="20" list="clasificaciones" placeholder="ATP, +14, +16…"
+                               class="pa-input">
+                        <datalist id="clasificaciones">
+                            <option value="ATP"></option><option value="+12"></option><option value="+14"></option>
+                            <option value="+16"></option><option value="+18"></option>
+                        </datalist>
+                        <p th:if="${#fields.hasErrors('clasificacion')}" th:errors="*{clasificacion}" class="pa-error"></p>
+                    </div>
+
+                    <div>
+                        <label for="fechaEstreno" class="pa-label">Fecha de estreno</label>
+                        <input id="fechaEstreno" type="date" th:field="*{fechaEstreno}" class="pa-input">
+                        <p th:if="${#fields.hasErrors('fechaEstreno')}" th:errors="*{fechaEstreno}" class="pa-error"></p>
+                    </div>
+                </div>
+
+                <!-- Póster -->
+                <div class="pa-row">
+                    <label for="imagenUrl" class="pa-label">URL del póster</label>
+                    <input id="imagenUrl" type="url" th:field="*{imagenUrl}" placeholder="https://…" autocomplete="off"
+                           class="pa-input">
+                    <p th:if="${#fields.hasErrors('imagenUrl')}" th:errors="*{imagenUrl}" class="pa-error"></p>
+                </div>
+
+                <!-- Sinopsis -->
+                <div class="pa-row">
+                    <label for="sinopsis" class="pa-label">Sinopsis</label>
+                    <textarea id="sinopsis" rows="3" th:field="*{sinopsis}" class="pa-input pa-textarea"></textarea>
+                </div>
+
+                <!-- Activa -->
+                <label class="pa-check">
+                    <input type="checkbox" th:field="*{estado}">
+                    Activa (visible al público)
+                </label>
+
+                <!-- Acciones -->
+                <div class="pa-form-actions">
+                    <a th:href="@{/peliculas}" class="pa-link-back">Volver</a>
+                    <button type="submit" class="pa-btn-save">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</section>
+</body>
+</html>

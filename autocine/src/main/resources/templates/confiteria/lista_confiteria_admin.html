@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{layout/base :: layout('Confitería', ~{::section})}">
+<body>
+<section class="conf-pagina">
+
+    <link rel="stylesheet" th:href="@{/css/confiteria_css/lista_confiteria_admin.css}"
+          href="../../static/css/confiteria_css/lista_confiteria_admin.css">
+
+    <!-- Encabezado -->
+    <header class="conf-encabezado">
+        <div>
+            <h1 class="conf-titulo">Confitería</h1>
+            <p class="conf-subtitulo">Productos que se pueden pedir con la reserva.</p>
+        </div>
+
+        <a th:href="@{/confiteria/nuevo}" class="conf-boton-nuevo">
+            <svg class="conf-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+            Nuevo
+        </a>
+    </header>
+
+    <!-- Avisos -->
+    <p th:if="${mensaje}" th:text="${mensaje}" class="conf-aviso conf-aviso--ok"></p>
+    <p th:if="${error}" th:text="${error}" class="conf-aviso conf-aviso--error"></p>
+
+    <!-- Buscador -->
+    <div class="conf-buscador">
+        <svg class="conf-buscador__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input id="buscar" type="search" placeholder="Buscar producto" autocomplete="off"
+               class="conf-buscador__input">
+    </div>
+
+    <!-- Tabla -->
+    <div class="conf-tabla-caja">
+        <div class="conf-tabla-scroll">
+            <table class="conf-tabla">
+                <thead>
+                <tr>
+                    <th>Producto</th>
+                    <th>Tipo</th>
+                    <th>Precio</th>
+                    <th>Stock</th>
+                    <th>Sede</th>
+                    <th>Estado</th>
+                    <th class="conf-col-derecha">Acciones</th>
+                </tr>
+                </thead>
+                <tbody id="filas"></tbody>
+            </table>
+        </div>
+
+        <p id="vacio" class="conf-vacio" hidden>No se encontraron productos.</p>
+
+        <!-- Pie / paginación -->
+        <div class="conf-pie">
+            <span id="resumen">Mostrando 0–0 de 0</span>
+            <div class="conf-paginacion">
+                <button id="prev" type="button" aria-label="Página anterior" class="conf-paginacion__boton">
+                    <svg class="conf-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
+                <span id="pagina" class="conf-paginacion__actual">1 / 1</span>
+                <button id="next" type="button" aria-label="Página siguiente" class="conf-paginacion__boton">
+                    <svg class="conf-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== MODAL: crear / editar (solo se dibuja cuando abrirModal = true) ========== -->
+    <div th:if="${abrirModal}" id="modal-confiteria" class="conf-modal"
+         role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+
+        <!-- Clic fuera = cerrar -->
+        <a th:href="@{/confiteria}" class="conf-modal__fondo" aria-label="Cerrar"></a>
+
+        <div class="conf-modal__caja">
+
+            <!-- Cabecera -->
+            <div class="conf-modal__cabecera">
+                <h2 id="modal-titulo" class="conf-modal__titulo"
+                    th:text="${modo == 'editar'} ? 'Editar: producto' : 'Nuevo: producto'">Nuevo: producto</h2>
+                <a th:href="@{/confiteria}" aria-label="Cerrar" class="conf-modal__cerrar">
+                    <svg class="conf-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                </a>
+            </div>
+
+            <form th:action="@{${accion}}" th:object="${form}" method="post" class="conf-form" novalidate>
+
+                <p th:if="${errorModal}" th:text="${errorModal}" class="conf-aviso conf-aviso--error conf-aviso--modal"></p>
+
+                <!-- Nombre -->
+                <div class="conf-campo">
+                    <label for="nombre" class="conf-etiqueta">Nombre <span class="conf-req">*</span></label>
+                    <input id="nombre" type="text" th:field="*{nombre}" maxlength="100" autocomplete="off" autofocus
+                           class="conf-entrada">
+                    <p th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}" class="conf-error"></p>
+                </div>
+
+                <!-- Tipo -->
+                <div class="conf-campo">
+                    <label for="tipo" class="conf-etiqueta">Tipo</label>
+                    <div class="conf-select">
+                        <select id="tipo" th:field="*{tipo}" class="conf-entrada conf-entrada--select">
+                            <option value="">Sin tipo</option>
+                            <option th:each="t : ${tipos}" th:value="${t}" th:text="${t}">Bebidas</option>
+                            <!-- Por si el producto trae un tipo que no está en la lista -->
+                            <option th:if="${form.tipo != null and !form.tipo.isEmpty() and !tipos.contains(form.tipo)}"
+                                    th:value="${form.tipo}" th:text="${form.tipo}"></option>
+                        </select>
+                        <svg class="conf-select__flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+                    </div>
+                    <p th:if="${#fields.hasErrors('tipo')}" th:errors="*{tipo}" class="conf-error"></p>
+                </div>
+
+                <!-- Precio + Stock -->
+                <div class="conf-fila">
+                    <div class="conf-campo">
+                        <label for="precio" class="conf-etiqueta">Precio (S/) <span class="conf-req">*</span></label>
+                        <input id="precio" type="number" step="0.01" min="0.01" th:field="*{precio}" class="conf-entrada">
+                        <p th:if="${#fields.hasErrors('precio')}" th:errors="*{precio}" class="conf-error"></p>
+                    </div>
+                    <div class="conf-campo">
+                        <label for="stock" class="conf-etiqueta">Stock <span class="conf-req">*</span></label>
+                        <input id="stock" type="number" step="1" min="0" th:field="*{stock}" class="conf-entrada">
+                        <p th:if="${#fields.hasErrors('stock')}" th:errors="*{stock}" class="conf-error"></p>
+                    </div>
+                </div>
+
+                <!-- Sede -->
+                <div class="conf-campo">
+                    <label for="sedeId" class="conf-etiqueta">Sede <span class="conf-req">*</span></label>
+                    <div class="conf-select">
+                        <select id="sedeId" th:field="*{sedeId}" class="conf-entrada conf-entrada--select">
+                            <option value="">Selecciona…</option>
+                            <option th:each="s : ${sedes}" th:value="${s.id}" th:text="${s.nombre}">Sede</option>
+                        </select>
+                        <svg class="conf-select__flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+                    </div>
+                    <p th:if="${#fields.hasErrors('sedeId')}" th:errors="*{sedeId}" class="conf-error"></p>
+                </div>
+
+                <!-- Descripción -->
+                <div class="conf-campo">
+                    <label for="descripcion" class="conf-etiqueta">Descripción</label>
+                    <textarea id="descripcion" rows="3" maxlength="255" th:field="*{descripcion}"
+                              class="conf-entrada conf-entrada--area"></textarea>
+                    <p th:if="${#fields.hasErrors('descripcion')}" th:errors="*{descripcion}" class="conf-error"></p>
+                </div>
+
+                <!-- Activo -->
+                <label class="conf-check">
+                    <input type="checkbox" th:field="*{estado}">
+                    Activo
+                </label>
+
+                <!-- Acciones -->
+                <div class="conf-form__acciones">
+                    <a th:href="@{/confiteria}" class="conf-volver">Volver</a>
+                    <button type="submit" class="conf-guardar">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Datos desde el controlador (model: "productos", lista de ConfiteriaResponse) -->
+    <script th:inline="javascript">
+        window.CONFITERIA_ADMIN = {
+            productos: /*[[${productos}]]*/ [
+                { id: 1, nombre: 'Cerveza Artesanal 0.0%', tipo: 'bebida', precio: 18.00, stock: 30,
+                  sedeNombre: 'Sede Costa Verde', estado: true }
+            ],
+            urlEditar: /*[[@{/confiteria}]]*/ '/confiteria',        // → /confiteria/{id}/editar
+            urlApi:    /*[[@{/api/confiteria}]]*/ '/api/confiteria' // DELETE /api/confiteria/{id}
+        };
+    </script>
+    <script th:src="@{/js/lista_confiteria_admin.js}"></script>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{layout/base :: layout('Sedes', ~{::section})}">
+<body>
+<section>
+
+    <link rel="stylesheet" th:href="@{/css/sedes_css/lista_sedes.css}"
+          href="../../static/css/sedes_css/lista_sedes.css">
+
+    <!-- Encabezado -->
+    <header class="sd-header">
+        <div>
+            <h1 class="sd-title">Sedes</h1>
+            <p class="sd-subtitle">Locales donde funciona el autocine.</p>
+        </div>
+
+        <a th:href="@{/sedes/nuevo}" class="sd-btn-new">
+            <svg class="sd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+            Nuevo
+        </a>
+    </header>
+
+    <!-- Buscador -->
+    <div class="sd-search">
+        <svg class="sd-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input id="buscar" type="search" placeholder="Buscar sede" autocomplete="off" class="sd-search-input">
+    </div>
+
+    <!-- Tabla -->
+    <div class="sd-card">
+        <div class="sd-table-wrap">
+            <table class="sd-table">
+                <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Ciudad</th>
+                    <th>Dirección</th>
+                    <th>Teléfono</th>
+                    <th>Estado</th>
+                    <th class="sd-right">Acciones</th>
+                </tr>
+                </thead>
+                <tbody id="filas"></tbody>
+            </table>
+        </div>
+
+        <p id="vacio" hidden class="sd-empty">No se encontraron sedes.</p>
+
+        <!-- Pie / paginación -->
+        <div class="sd-footer">
+            <span id="resumen">Mostrando 0–0 de 0</span>
+            <div class="sd-pager">
+                <button id="prev" type="button" aria-label="Página anterior" class="sd-pager-btn">
+                    <svg class="sd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
+                <span id="pagina" class="sd-pager-page">1 / 1</span>
+                <button id="next" type="button" aria-label="Página siguiente" class="sd-pager-btn">
+                    <svg class="sd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Datos y rutas desde Thymeleaf (la lógica está en /js/lista_sede.js) -->
+    <script th:inline="javascript">
+        window.SEDES      = /*[[${sedes}]]*/ [];
+        window.URL_EDITAR = /*[[@{/sedes}]]*/ '/sedes';
+        window.URL_API    = /*[[@{/api/sedes}]]*/ '/api/sedes';
+    </script>
+    <script th:src="@{/js/lista_sede.js}" src="../../static/js/lista_sede.js"></script>
+
+</section>
+</body>
+</html>

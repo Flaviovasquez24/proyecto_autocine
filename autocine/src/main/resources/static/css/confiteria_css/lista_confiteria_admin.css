@@ -1,0 +1,578 @@
+/* ==========================================================
+   Autocine · confiteria/lista_confiteria_admin.html  (CSS puro)
+   Ubicación: static/css/confiteria_css/lista_confiteria_admin.css
+   ========================================================== */
+
+.conf-pagina {
+    --conf-superficie: #14171f;
+    --conf-borde: rgba(255, 255, 255, 0.07);
+    --conf-borde-suave: rgba(255, 255, 255, 0.05);
+    --conf-texto: #e2e8f0;
+    --conf-texto-suave: #cbd5e1;
+    --conf-texto-tenue: #94a3b8;
+    --conf-texto-apagado: #64748b;
+    --conf-naranja-300: #fdba74;
+    --conf-naranja-400: #fb923c;
+    --conf-naranja-500: #f97316;
+    --conf-rojo-400: #f87171;
+    --conf-verde-400: #34d399;
+}
+
+.conf-pagina *,
+.conf-pagina *::before,
+.conf-pagina *::after {
+    box-sizing: border-box;
+}
+
+/* El JS oculta/muestra elementos con el atributo "hidden" */
+.conf-pagina [hidden] {
+    display: none !important;
+}
+
+/* ---------- Iconos ---------- */
+.conf-icono {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+}
+
+/* ---------- Encabezado ---------- */
+.conf-encabezado {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.conf-titulo {
+    margin: 0;
+    font-size: 1.875rem;
+    line-height: 2.25rem;
+    font-weight: 800;
+    color: #fff;
+}
+
+.conf-subtitulo {
+    margin: 0.25rem 0 0;
+    font-size: 0.75rem;
+    color: var(--conf-texto-tenue);
+}
+
+.conf-boton-nuevo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1rem;
+    border-radius: 0.5rem;
+    background: var(--conf-naranja-500);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: 0 6px 24px rgba(249, 115, 22, 0.35);
+    transition: background-color 0.15s ease;
+}
+
+.conf-boton-nuevo:hover {
+    background: var(--conf-naranja-400);
+}
+
+.conf-boton-nuevo:focus-visible {
+    outline: 2px solid var(--conf-naranja-300);
+    outline-offset: 2px;
+}
+
+/* ---------- Buscador ---------- */
+.conf-buscador {
+    position: relative;
+    width: 100%;
+    max-width: 286px;
+    margin-top: 1.25rem;
+}
+
+.conf-buscador__icono {
+    position: absolute;
+    left: 0.875rem;
+    top: 50%;
+    width: 1rem;
+    height: 1rem;
+    transform: translateY(-50%);
+    color: var(--conf-texto-apagado);
+    pointer-events: none;
+}
+
+.conf-buscador__input {
+    width: 100%;
+    padding: 0.625rem 1rem 0.625rem 2.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0.75rem;
+    background: var(--conf-superficie);
+    color: var(--conf-texto);
+    font: inherit;
+    font-size: 0.75rem;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.conf-buscador__input::placeholder {
+    color: var(--conf-texto-apagado);
+}
+
+.conf-buscador__input:focus {
+    border-color: rgba(249, 115, 22, 0.6);
+    box-shadow: 0 0 0 1px rgba(249, 115, 22, 0.4);
+}
+
+/* ---------- Tarjeta de la tabla ---------- */
+.conf-tabla-caja {
+    margin-top: 1.25rem;
+    overflow: hidden;
+    border: 1px solid var(--conf-borde);
+    border-radius: 0.75rem;
+    background: var(--conf-superficie);
+}
+
+.conf-tabla-scroll {
+    overflow-x: auto;
+}
+
+.conf-tabla {
+    width: 100%;
+    min-width: 820px;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.75rem;
+}
+
+.conf-tabla th {
+    padding: 0.875rem 1rem;
+    border-bottom: 1px solid var(--conf-borde-suave);
+    font-size: 0.625rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--conf-texto-apagado);
+}
+
+.conf-tabla td {
+    padding: 0.75rem 1rem;
+}
+
+.conf-tabla th:first-child,
+.conf-tabla td:first-child,
+.conf-tabla th:last-child,
+.conf-tabla td:last-child {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+}
+
+.conf-tabla tbody tr {
+    transition: background-color 0.15s ease;
+}
+
+.conf-tabla tbody tr + tr {
+    border-top: 1px solid var(--conf-borde-suave);
+}
+
+.conf-tabla tbody tr:hover {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.conf-col-derecha {
+    text-align: right;
+}
+
+.conf-celda-producto {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.conf-celda-nombre {
+    font-weight: 700;
+    color: #fff;
+}
+
+.conf-celda-tenue {
+    color: var(--conf-texto-tenue);
+}
+
+.conf-celda-suave {
+    color: var(--conf-texto-suave);
+}
+
+/* ---------- Miniatura del producto ---------- */
+.conf-mini {
+    width: 2rem;
+    height: 2rem;
+    flex-shrink: 0;
+    border-radius: 0.375rem;
+}
+
+.conf-mini--img {
+    object-fit: cover;
+}
+
+.conf-mini--icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(249, 115, 22, 0.2);
+    background: rgba(249, 115, 22, 0.1);
+    color: var(--conf-naranja-400);
+}
+
+/* ---------- Insignias ---------- */
+.conf-badge {
+    display: inline-flex;
+    padding: 0.125rem 0.625rem;
+    border: 1px solid;
+    border-radius: 9999px;
+    font-size: 0.625rem;
+    font-weight: 500;
+}
+
+.conf-badge--ok {
+    border-color: rgba(16, 185, 129, 0.3);
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--conf-verde-400);
+    font-weight: 600;
+}
+
+.conf-badge--off {
+    border-color: rgba(71, 85, 105, 0.4);
+    background: rgba(100, 116, 139, 0.1);
+    color: var(--conf-texto-tenue);
+}
+
+.conf-badge--agotado {
+    border-color: rgba(239, 68, 68, 0.3);
+    background: rgba(239, 68, 68, 0.1);
+    color: var(--conf-rojo-400);
+}
+
+/* ---------- Acciones por fila ---------- */
+.conf-acciones {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.75rem;
+}
+
+.conf-accion {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--conf-texto-tenue);
+    line-height: 0;
+    cursor: pointer;
+    transition: color 0.15s ease;
+}
+
+.conf-accion:hover {
+    color: #fff;
+}
+
+.conf-accion--eliminar:hover {
+    color: var(--conf-rojo-400);
+}
+
+.conf-accion:focus-visible {
+    outline: 2px solid var(--conf-naranja-500);
+    outline-offset: 2px;
+    border-radius: 0.25rem;
+}
+
+/* ---------- Estado vacío ---------- */
+.conf-vacio {
+    margin: 0;
+    padding: 2.5rem 1rem;
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--conf-texto-apagado);
+}
+
+/* ---------- Pie / paginación ---------- */
+.conf-pie {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.875rem 1.25rem;
+    border-top: 1px solid var(--conf-borde-suave);
+    font-size: 0.75rem;
+    color: var(--conf-texto-tenue);
+}
+
+.conf-paginacion {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.conf-paginacion__actual {
+    color: var(--conf-texto-suave);
+}
+
+.conf-paginacion__boton {
+    padding: 0.25rem;
+    border: 0;
+    border-radius: 0.25rem;
+    background: none;
+    color: var(--conf-texto-tenue);
+    line-height: 0;
+    cursor: pointer;
+    transition: color 0.15s ease;
+}
+
+.conf-paginacion__boton:hover:not(:disabled) {
+    color: #fff;
+}
+
+.conf-paginacion__boton:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+/* ==========================================================
+   Avisos
+   ========================================================== */
+.conf-aviso {
+    margin: 1.25rem 0 0;
+    padding: 0.625rem 1rem;
+    border: 1px solid;
+    border-radius: 0.5rem;
+    font-size: 0.75rem;
+}
+
+.conf-aviso--ok {
+    border-color: rgba(16, 185, 129, 0.3);
+    background: rgba(16, 185, 129, 0.1);
+    color: #6ee7b7;
+}
+
+.conf-aviso--error {
+    border-color: rgba(239, 68, 68, 0.3);
+    background: rgba(239, 68, 68, 0.1);
+    color: #fca5a5;
+}
+
+.conf-aviso--modal {
+    margin: 0 0 1rem;
+    padding: 0.5rem 0.75rem;
+}
+
+/* ==========================================================
+   MODAL: crear / editar producto
+   ========================================================== */
+.conf-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: rgba(0, 0, 0, 0.7);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+}
+
+/* Clic fuera = cerrar */
+.conf-modal__fondo {
+    position: absolute;
+    inset: 0;
+}
+
+.conf-modal__caja {
+    position: relative;
+    width: 100%;
+    max-width: 28rem;
+    max-height: 92vh;
+    overflow-y: auto;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 1rem;
+    background: #1c1f29;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.conf-modal__cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--conf-borde-suave);
+}
+
+.conf-modal__titulo {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #fff;
+}
+
+.conf-modal__cerrar {
+    display: flex;
+    padding: 0.25rem;
+    border-radius: 0.25rem;
+    color: var(--conf-texto-tenue);
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+.conf-modal__cerrar:hover {
+    color: #fff;
+}
+
+/* ---------- Formulario ---------- */
+.conf-form {
+    padding: 1.25rem 1.5rem 1.5rem;
+}
+
+.conf-campo {
+    margin-top: 1.25rem;
+}
+
+.conf-campo:first-of-type {
+    margin-top: 0;
+}
+
+.conf-fila {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.conf-fila .conf-campo {
+    margin-top: 1.25rem;
+}
+
+.conf-etiqueta {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--conf-texto-suave);
+}
+
+.conf-req {
+    color: var(--conf-naranja-500);
+}
+
+.conf-entrada {
+    display: block;
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0.75rem;
+    background: var(--conf-superficie);
+    font-family: inherit;
+    font-size: 0.875rem;
+    color: #fff;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.conf-entrada::placeholder {
+    color: var(--conf-texto-apagado);
+}
+
+.conf-entrada:focus {
+    border-color: rgba(249, 115, 22, 0.6);
+    box-shadow: 0 0 0 1px rgba(249, 115, 22, 0.4);
+}
+
+.conf-entrada--area {
+    resize: none;
+}
+
+/* Select con flecha propia */
+.conf-select {
+    position: relative;
+}
+
+.conf-entrada--select {
+    padding-right: 2.5rem;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.conf-select__flecha {
+    position: absolute;
+    top: 50%;
+    right: 0.75rem;
+    width: 1rem;
+    height: 1rem;
+    transform: translateY(-50%);
+    color: var(--conf-texto-tenue);
+    pointer-events: none;
+}
+
+.conf-error {
+    margin: 0.25rem 0 0;
+    font-size: 11px;
+    color: var(--conf-rojo-400);
+}
+
+/* Checkbox "Activo" */
+.conf-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    margin-top: 1.25rem;
+    font-size: 0.875rem;
+    color: var(--conf-texto);
+    cursor: pointer;
+}
+
+.conf-check input {
+    width: 1rem;
+    height: 1rem;
+    margin: 0;
+    accent-color: var(--conf-naranja-500);
+    cursor: pointer;
+}
+
+/* Botones */
+.conf-form__acciones {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 1.25rem;
+    margin-top: 1.75rem;
+}
+
+.conf-volver {
+    font-size: 0.875rem;
+    color: var(--conf-texto-suave);
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+.conf-volver:hover {
+    color: #fff;
+}
+
+.conf-guardar {
+    padding: 0.625rem 1.5rem;
+    border: 0;
+    border-radius: 0.75rem;
+    background: linear-gradient(to right, #f97316, #ea580c);
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.conf-guardar:hover {
+    background: linear-gradient(to right, var(--conf-naranja-400), var(--conf-naranja-500));
+}
+
+.conf-guardar:focus-visible {
+    outline: 2px solid var(--conf-naranja-300);
+    outline-offset: 2px;
+}

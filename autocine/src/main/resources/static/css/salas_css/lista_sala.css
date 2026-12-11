@@ -1,0 +1,513 @@
+/* =========================================================
+   lista_sala.css — /salas (administrador)
+   Plantilla: templates/salas/lista_sala.html
+   ========================================================= */
+
+.ps-page {
+    min-height: 100vh;
+    padding: 1.5rem;
+    color: #f3f4f6;
+}
+
+/* ---------- Iconos ---------- */
+.ps-icon    { width: 1rem;    height: 1rem; }
+.ps-icon-lg { width: 1.25rem; height: 1.25rem; }
+
+/* ---------- Cabecera ---------- */
+.ps-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+@media (min-width: 768px) {
+    .ps-header {
+        flex-direction: row;
+        align-items: center;
+    }
+}
+
+.ps-title {
+    font-size: 1.875rem;
+    line-height: 2.25rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: #ffffff;
+}
+
+.ps-subtitle {
+    margin-top: 0.25rem;
+    font-size: 0.875rem;
+    color: #9ca3af;
+}
+
+.ps-btn-new {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1rem;
+    border-radius: 0.75rem;
+    background-color: #ea580c;
+    font-weight: 500;
+    color: #ffffff;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -4px rgba(0, 0, 0, 0.3);
+    transition: background-color 0.15s ease;
+}
+
+.ps-btn-new:hover {
+    background-color: #c2410c;
+}
+
+/* ---------- Búsqueda ---------- */
+.ps-search-bar {
+    margin-bottom: 1.5rem;
+}
+
+.ps-search {
+    position: relative;
+    width: 100%;
+}
+
+@media (min-width: 768px) {
+    .ps-search { width: 24rem; }
+}
+
+.ps-search-icon {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    padding-left: 1rem;
+    color: #9ca3af;
+    pointer-events: none;
+}
+
+.ps-search-input {
+    width: 100%;
+    padding: 0.625rem 1rem 0.625rem 2.75rem;
+    border: 1px solid #1f2937;
+    border-radius: 0.75rem;
+    background-color: #121824;
+    font-family: inherit;
+    font-size: 0.875rem;
+    color: #e5e7eb;
+    transition: border-color 0.15s ease;
+}
+
+.ps-search-input:focus {
+    outline: none;
+    border-color: #f97316;
+}
+
+/* ---------- Tabla ---------- */
+.ps-table-wrap {
+    overflow-x: auto;
+}
+
+.ps-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.ps-table thead tr {
+    border-bottom: 1px solid #1f2937;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #9ca3af;
+}
+
+.ps-table th,
+.ps-table td {
+    padding: 1rem;
+}
+
+.ps-table .ps-right {
+    text-align: right;
+}
+
+.ps-table tbody {
+    font-size: 0.875rem;
+}
+
+.ps-table tbody tr {
+    transition: background-color 0.15s ease;
+}
+
+.ps-table tbody tr + tr {
+    border-top: 1px solid rgba(31, 41, 55, 0.6);
+}
+
+.ps-table tbody tr:hover {
+    background-color: rgba(31, 41, 55, 0.3);
+}
+
+.ps-cell-name {
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.ps-cell {
+    color: #d1d5db;
+}
+
+/* Estado */
+.ps-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.125rem 0.625rem;
+    border: 1px solid;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.ps-badge--activo {
+    border-color: rgba(6, 95, 70, 0.5);
+    background-color: #022c22;
+    color: #34d399;
+}
+
+/* Acciones */
+.ps-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.5rem;
+}
+
+.ps-action {
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    color: #9ca3af;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.ps-action--edit:hover {
+    background-color: #1f2937;
+    color: #ffffff;
+}
+
+.ps-action--delete:hover {
+    background-color: rgba(239, 68, 68, 0.1);
+    color: #f87171;
+}
+
+/* ---------- Paginación ---------- */
+.ps-pager {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 1rem;
+    padding: 1rem 0.5rem;
+    border-top: 1px solid rgba(31, 41, 55, 0.8);
+    font-size: 0.75rem;
+    color: #9ca3af;
+}
+
+.ps-pager-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.ps-pager-btn {
+    display: flex;
+    padding: 0.375rem;
+    border: 1px solid #1f2937;
+    border-radius: 0.5rem;
+    background: transparent;
+    color: #6b7280;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.ps-pager-btn:hover {
+    background-color: #1f2937;
+    color: #d1d5db;
+}
+
+.ps-pager-btn:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.ps-pager-page {
+    padding: 0 0.75rem;
+    font-weight: 600;
+    color: #e5e7eb;
+}
+/* ==========================================================
+   MODAL crear / editar sala (mismo diseño que el de películas)
+   ========================================================== */
+.sm-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background-color: rgba(0, 0, 0, 0.7);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+}
+
+/* Clic fuera = cerrar */
+.sm-modal-overlay {
+    position: absolute;
+    inset: 0;
+}
+
+.sm-modal-box {
+    position: relative;
+    width: 100%;
+    max-width: 32rem;
+    max-height: 92vh;
+    overflow-y: auto;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 1rem;
+    background-color: #1c1f29;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.sm-modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.sm-modal-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.sm-modal-close {
+    display: flex;
+    padding: 0.25rem;
+    border-radius: 0.25rem;
+    color: #94a3b8;
+    transition: color 0.15s ease;
+}
+
+.sm-modal-close:hover {
+    color: #ffffff;
+}
+
+/* ---------- Formulario ---------- */
+.sm-form {
+    padding: 1.25rem 1.5rem 1.5rem;
+}
+
+.sm-row {
+    margin-top: 1.25rem;
+}
+
+.sm-row-2 {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    margin-top: 1.25rem;
+}
+
+@media (min-width: 640px) {
+    .sm-row-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.sm-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #cbd5e1;
+}
+
+.sm-req {
+    color: #f97316;
+}
+
+.sm-input {
+    display: block;
+    width: 100%;
+    margin-top: 0.5rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0.75rem;
+    background-color: #14171f;
+    font-family: inherit;
+    font-size: 0.875rem;
+    color: #ffffff;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sm-input::placeholder {
+    color: #64748b;
+}
+
+.sm-input:focus {
+    border-color: rgba(249, 115, 22, 0.6);
+    box-shadow: 0 0 0 1px rgba(249, 115, 22, 0.4);
+}
+
+.sm-input[type="date"] {
+    color-scheme: dark;
+}
+
+.sm-textarea {
+    resize: none;
+}
+
+/* Select con flecha propia */
+.sm-select-wrap {
+    position: relative;
+    margin-top: 0.5rem;
+}
+
+.sm-select-wrap .sm-input {
+    margin-top: 0;
+}
+
+.sm-select {
+    padding-right: 2.5rem;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.sm-select-arrow {
+    position: absolute;
+    top: 50%;
+    right: 0.75rem;
+    width: 1rem;
+    height: 1rem;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    pointer-events: none;
+}
+
+.sm-error {
+    margin-top: 0.25rem;
+    font-size: 11px;
+    color: #f87171;
+}
+
+/* Checkbox "Activa" */
+.sm-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    margin-top: 1.25rem;
+    font-size: 0.875rem;
+    color: #e2e8f0;
+    cursor: pointer;
+}
+
+.sm-check input {
+    width: 1rem;
+    height: 1rem;
+    accent-color: #f97316;
+    cursor: pointer;
+}
+
+/* Botones del formulario */
+.sm-form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 1.25rem;
+    margin-top: 1.75rem;
+}
+
+.sm-link-back {
+    font-size: 0.875rem;
+    color: #cbd5e1;
+    transition: color 0.15s ease;
+}
+
+.sm-link-back:hover {
+    color: #ffffff;
+}
+
+.sm-btn-save {
+    padding: 0.625rem 1.5rem;
+    border: 0;
+    border-radius: 0.75rem;
+    background-image: linear-gradient(to right, #f97316, #ea580c);
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #ffffff;
+    transition: filter 0.15s ease;
+}
+
+.sm-btn-save:hover {
+    background-image: linear-gradient(to right, #fb923c, #f97316);
+}
+
+.sm-btn-save:focus {
+    outline: none;
+}
+
+.sm-btn-save:focus-visible {
+    outline: 2px solid #fdba74;
+}
+
+/* ---------- Ajustes: datos dinámicos ---------- */
+.sm-modal-title { margin: 0; }
+.sm-modal-close,
+.sm-link-back { text-decoration: none; }
+.sm-form .sm-row:first-of-type { margin-top: 0; }
+
+/* Búsqueda como formulario GET */
+form.ps-search { margin: 0; }
+
+/* Estado inactivo */
+.ps-badge--inactivo {
+    border-color: rgba(185, 28, 28, 0.4);
+    background-color: #2a1515;
+    color: #f87171;
+}
+
+/* Acciones: editar como <a>, eliminar como <button> dentro de <form> */
+.ps-actions form { margin: 0; display: flex; }
+a.ps-action { display: inline-flex; text-decoration: none; }
+button.ps-action {
+    display: inline-flex;
+    border: 0;
+    background: none;
+    line-height: 0;
+    cursor: pointer;
+}
+
+/* Paginación con enlaces */
+a.ps-pager-btn { text-decoration: none; }
+.ps-pager-btn--off { opacity: 0.4; cursor: default; pointer-events: none; }
+
+/* Avisos y vacío */
+.ps-alert {
+    margin: 0 0 1rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid;
+    border-radius: 0.75rem;
+    font-size: 0.875rem;
+}
+.ps-alert--ok { border-color: rgba(6, 95, 70, 0.5); background: #022c22; color: #34d399; }
+.ps-alert--error { border-color: rgba(185, 28, 28, 0.4); background: #2a1515; color: #f87171; }
+.ps-alert--modal { margin: 0 0 1rem; }
+
+.ps-table td.ps-empty {
+    padding: 2rem 1rem;
+    text-align: center;
+    color: #9ca3af;
+}
